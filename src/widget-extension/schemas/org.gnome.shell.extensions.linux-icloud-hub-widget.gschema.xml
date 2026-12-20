@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.linux-icloud-hub-widget" path="/org/gnome/shell/extensions/linux-icloud-hub-widget/">
+    <key name="size" type="s">
+      <choices><choice value="small"/><choice value="medium"/></choices>
+      <default>'medium'</default>
+      <summary>Widget size</summary>
+    </key>
+    <key name="position" type="(ii)">
+      <default>(-1, -1)</default>
+      <summary>Widget position on the desktop (global coordinates); -1 = top right of the work area</summary>
+    </key>
+  </schema>
+</schemalist>

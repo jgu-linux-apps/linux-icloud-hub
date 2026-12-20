@@ -1,0 +1,71 @@
+/* Aurora look of Linux iCloud Hub (light: pastel glass, dark: navy glass with a violet → cyan rim). */
+.lih-frame {
+  font-family: "Ubuntu Sans", "Ubuntu", sans-serif;
+  border-radius: 22px;
+  padding: 12px;
+}
+.lih-frame.lih-light {
+  color: #1f1a3a;
+  background-gradient-direction: diagonal;
+  background-gradient-start: rgba(255, 255, 255, 0.70);
+  background-gradient-end: rgba(238, 234, 255, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 30px rgba(40, 30, 90, 0.22);
+}
+.lih-frame.lih-dark {
+  color: #ecebff;
+  background-gradient-direction: diagonal;
+  background-gradient-start: rgba(40, 30, 78, 0.70);
+  background-gradient-end: rgba(12, 20, 40, 0.68);
+  border: 1px solid rgba(124, 160, 255, 0.22);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+}
+.lih-frame.lih-light:hover { border-color: rgba(124, 92, 255, 0.45); }
+.lih-frame.lih-dark:hover { border-color: rgba(34, 211, 238, 0.40); }
+
+.lih-row { spacing: 12px; }
+.lih-card { border-radius: 15px; padding: 11px 13px 9px 13px; spacing: 2px; }
+.lih-light .lih-card { background-color: rgba(255, 255, 255, 0.62); border: 1px solid rgba(31, 26, 58, 0.06); }
+.lih-dark .lih-card { background-color: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.08); }
+.lih-size-medium .lih-mail { width: 236px; }
+.lih-size-medium .lih-cal { width: 336px; }
+.lih-size-small .lih-mail { width: 196px; }
+.lih-size-small .lih-cal { width: 256px; }
+
+.lih-hd { spacing: 8px; padding-bottom: 4px; }
+.lih-title { font-weight: bold; font-size: 15px; }
+.lih-badge { font-size: 11px; font-weight: bold; color: #ffffff; background-color: #ff3b7f;
+  border-radius: 9px; padding: 0 7px; }
+.lih-big { font-size: 30px; font-weight: 500; }
+.lih-sub { padding-bottom: 4px; }
+.lih-small { font-size: 12.5px; }
+.lih-tiny { font-size: 11px; }
+.lih-msg { padding-top: 4px; }
+.lih-light .lih-f2 { color: rgba(31, 26, 58, 0.66); }
+.lih-dark .lih-f2 { color: rgba(236, 235, 255, 0.68); }
+.lih-light .lih-f3 { color: rgba(31, 26, 58, 0.48); }
+.lih-dark .lih-f3 { color: rgba(236, 235, 255, 0.46); }
+.lih-light .lih-accent { color: #6d4dff; }
+.lih-dark .lih-accent { color: #22d3ee; }
+
+.lih-line { spacing: 6px; padding: 4px 0; }
+.lih-light .lih-line { border-bottom: 1px solid rgba(31, 26, 58, 0.07); }
+.lih-dark .lih-line { border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.lih-when { padding-left: 4px; }
+
+.lih-days { spacing: 4px; padding-bottom: 4px; }
+.lih-day { border-radius: 9px; padding: 3px 0 0 0; }
+.lih-light .lih-today { background-color: rgba(124, 92, 255, 0.14); }
+.lih-dark .lih-today { background-color: rgba(34, 211, 238, 0.14); }
+.lih-num { font-weight: bold; font-size: 14px; }
+.lih-dot { font-size: 9px; }
+
+.lih-ev { spacing: 8px; padding: 4px 0; }
+.lih-bar { width: 3px; height: 16px; border-radius: 2px; }
+.lih-foot { padding-top: 5px; }
+.lih-stale { font-weight: bold; }
+.lih-light .lih-stale { color: #b45309; }
+.lih-dark .lih-stale { color: #fbbf24; }
+
+.lih-nodata { font-size: 13px; padding: 10px 14px; }
+.lih-menu-title { font-weight: bold; }

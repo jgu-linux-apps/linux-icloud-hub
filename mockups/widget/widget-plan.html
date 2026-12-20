@@ -1,0 +1,135 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{width:1600px;font-family:Ubuntu,"Cantarell",sans-serif;background:#0e1424;color:#e8ecf5;padding:40px}
+h1{font-size:30px;font-weight:600;margin-bottom:6px}
+h2{font-size:20px;font-weight:600;margin:34px 0 14px;color:#9fd8ff}
+p.lead{color:#a9b3c8;font-size:16px}
+.row{display:flex;gap:30px;align-items:flex-start}
+.desk{position:relative;width:760px;height:440px;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px #0008}
+.desk.light{background:linear-gradient(135deg,#7fb2e8,#c7a4e8 55%,#f2c6a8)}
+.desk.dark{background:linear-gradient(135deg,#0b1a3a,#2a1550 55%,#08303a)}
+.panel{height:26px;background:#000c;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;position:relative}
+.panel .tr{position:absolute;right:12px;display:flex;gap:12px;opacity:.9}
+.cap{position:absolute;bottom:10px;left:14px;font-size:13px;color:#fffc;text-shadow:0 1px 3px #0009}
+/* widget */
+.w{position:absolute;top:60px;right:34px;width:560px;border-radius:20px;padding:14px;display:flex;gap:12px;backdrop-filter:blur(18px)}
+.light .w{background:rgba(255,255,255,.72);color:#1c2333;box-shadow:0 8px 30px #0003;border:1px solid #fff9}
+.dark .w{background:rgba(16,24,44,.78);color:#e6ebf5;box-shadow:0 8px 30px #0008;border:1px solid #6fa8ff33}
+.card{border-radius:14px;padding:12px 14px}
+.light .card{background:#fffb;border:1px solid #0000000f}
+.dark .card{background:#ffffff0a;border:1px solid #ffffff14}
+.mail{width:200px}.cal{flex:1}
+.hd{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;margin-bottom:6px}
+.ic{width:20px;height:20px;border-radius:5px;display:inline-block}
+.ic.m{background:linear-gradient(#5ac8fa,#1b7cf2)}
+.ic.c{background:#fff;border:1px solid #ddd;font-size:9px;color:#e33;text-align:center;line-height:20px;font-weight:700}
+.badge{margin-left:auto;background:#ff3b7f;color:#fff;font-size:11px;border-radius:9px;padding:1px 7px}
+.big{font-size:30px;font-weight:500;line-height:1}
+.sub{font-size:11px;opacity:.6;margin-bottom:6px}
+.li{font-size:12px;padding:4px 0;border-bottom:1px solid #8882;display:flex;gap:6px;white-space:nowrap;overflow:hidden}
+.li b{font-weight:600}.li .t{margin-left:auto;opacity:.55;font-size:11px}
+.li span.x{overflow:hidden;text-overflow:ellipsis}
+.days{display:flex;gap:4px;margin-bottom:6px}
+.d{flex:1;text-align:center;font-size:10px;padding:3px 0;border-radius:8px;opacity:.75}
+.d b{display:block;font-size:14px}
+.d.on{opacity:1;background:#2f80ed33}
+.light .d.on{background:#2f80ed22}
+.ev{font-size:12px;padding:4px 0 4px 8px;border-left:3px solid;margin:3px 0;display:flex}
+.ev .t{margin-left:auto;opacity:.55;font-size:11px}
+.foot{position:absolute;bottom:-1px}
+.wfoot{font-size:10px;opacity:.5;margin-top:4px}
+/* tray menu */
+.menu{width:330px;border-radius:12px;background:#2b2f3a;color:#eee;padding:6px;font-size:14px;box-shadow:0 10px 30px #0009}
+.mi{padding:8px 12px;border-radius:7px;display:flex;align-items:center;gap:10px}
+.mi.hl{background:#3d4556}
+.sep{height:1px;background:#ffffff1a;margin:5px 6px}
+.chk{width:16px;height:16px;border-radius:4px;background:#3584e4;color:#fff;font-size:12px;text-align:center;line-height:16px}
+.new{margin-left:auto;font-size:10px;background:#8f5bff;border-radius:6px;padding:1px 6px}
+/* prefs */
+.prefs{width:560px;border-radius:14px;background:#f6f7fb;color:#1c2333;padding:18px;box-shadow:0 10px 30px #0006}
+.grp{font-weight:600;font-size:14px;margin:6px 4px 8px}
+.box{background:#fff;border-radius:12px;border:1px solid #0000001a;margin-bottom:16px}
+.r{display:flex;align-items:center;padding:12px 14px;border-bottom:1px solid #0000000f;font-size:14px}
+.r:last-child{border:0}
+.r small{display:block;font-size:12px;opacity:.6}
+.seg{margin-left:auto;display:flex;background:#e8eaf0;border-radius:9px;padding:3px}
+.seg span{padding:5px 12px;border-radius:7px;font-size:13px}
+.seg span.on{background:#fff;box-shadow:0 1px 3px #0002;font-weight:600}
+.dd{margin-left:auto;border:1px solid #0002;border-radius:8px;padding:5px 12px;font-size:13px}
+.sw{margin-left:auto;width:42px;height:24px;border-radius:12px;background:#3584e4;position:relative}
+.sw:after{content:"";position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+.note{font-size:13px;color:#a9b3c8;margin-top:10px;max-width:760px;line-height:1.5}
+.tag{display:inline-block;font-size:11px;background:#8f5bff;color:#fff;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:middle}
+</style></head><body>
+<h1>Linux iCloud Hub 0.4 — plan (mockup)</h1>
+<p class="lead">1) Desktop widget: Mail + Calendar, on/off from the tray · 2) Appearance: Aurora light / dark chosen by hand · 3) Language: Polski / English chosen by hand</p>
+
+<h2>1. Desktop widget — the same Mail + Calendar frame as on the Today tab</h2>
+<div class="row">
+ <div class="desk light"><div class="panel">Sun 20 Dec 09:41<div class="tr">☁ ▤ 🔊 ⏻</div></div>
+  <div class="w">
+   <div class="card mail"><div class="hd"><span class="ic m"></span>Mail<span class="badge">3</span></div>
+    <div class="big">3</div><div class="sub">unread in Inbox</div>
+    <div class="li"><b>Apple</b><span class="x">· Your iCloud storage…</span></div>
+    <div class="li"><b>Emma Lee</b><span class="x">· Photos from…</span></div>
+    <div class="li"><b>Northwind Air</b><span class="x">· Your boarding…</span></div>
+    <div class="li"><b>GitHub</b><span class="x">· New release…</span></div>
+   </div>
+   <div class="card cal"><div class="hd"><span class="ic c">20</span>Calendar</div>
+    <div class="days"><div class="d on">Sun<b>20</b></div><div class="d">Mon<b>21</b></div><div class="d">Tue<b>22</b></div><div class="d">Wed<b>23</b></div><div class="d">Thu<b>24</b></div><div class="d">Fri<b>25</b></div><div class="d">Sat<b>26</b></div></div>
+    <div class="ev" style="border-color:#2f80ed">Team stand-up<span class="t">today 10:00</span></div>
+    <div class="ev" style="border-color:#ff3b6b">Lunch with Emma<span class="t">tomorrow 13:00</span></div>
+    <div class="ev" style="border-color:#34c759">Dentist<span class="t">Tue 16:00</span></div>
+    <div class="ev" style="border-color:#ff9f0a">Christmas Eve<span class="t">Thu · all day</span></div>
+    <div class="wfoot">Updated 09:40 · click to open</div>
+   </div>
+  </div><div class="cap">Light desktop → Aurora light (glass)</div></div>
+ <div class="desk dark"><div class="panel">Sun 20 Dec 21:41<div class="tr">☁ ▤ 🔊 ⏻</div></div>
+  <div class="w">
+   <div class="card mail"><div class="hd"><span class="ic m"></span>Mail<span class="badge">3</span></div>
+    <div class="big">3</div><div class="sub">unread in Inbox</div>
+    <div class="li"><b>Apple</b><span class="x">· Your iCloud storage…</span></div>
+    <div class="li"><b>Emma Lee</b><span class="x">· Photos from…</span></div>
+    <div class="li"><b>Northwind Air</b><span class="x">· Your boarding…</span></div>
+    <div class="li"><b>GitHub</b><span class="x">· New release…</span></div>
+   </div>
+   <div class="card cal"><div class="hd"><span class="ic c">20</span>Calendar</div>
+    <div class="days"><div class="d on">Sun<b>20</b></div><div class="d">Mon<b>21</b></div><div class="d">Tue<b>22</b></div><div class="d">Wed<b>23</b></div><div class="d">Thu<b>24</b></div><div class="d">Fri<b>25</b></div><div class="d">Sat<b>26</b></div></div>
+    <div class="ev" style="border-color:#2f80ed">Team stand-up<span class="t">today 10:00</span></div>
+    <div class="ev" style="border-color:#ff3b6b">Lunch with Emma<span class="t">tomorrow 13:00</span></div>
+    <div class="ev" style="border-color:#34c759">Dentist<span class="t">Tue 16:00</span></div>
+    <div class="ev" style="border-color:#ff9f0a">Christmas Eve<span class="t">Thu · all day</span></div>
+    <div class="wfoot">Updated 21:40 · click to open</div>
+   </div>
+  </div><div class="cap">Dark desktop → Aurora dark (navy glass, gradient rim)</div></div>
+</div>
+<p class="note">Sits on the desktop under the windows, like Weather Near You. Click on Mail → opens Mail, on an event → opens Calendar. Right-click: size (small / medium) and "Hide widget". Shows the last data with its age when the hub is closed.</p>
+
+<h2>2. Tray menu &nbsp;·&nbsp; 3. Preferences</h2>
+<div class="row">
+ <div class="menu">
+  <div class="mi">Quick panel (or double-click the icon)</div><div class="sep"></div>
+  <div class="mi">Open Linux iCloud Hub</div>
+  <div class="mi hl"><span class="chk">✓</span>Desktop widget<span class="new">NEW</span></div>
+  <div class="sep"></div>
+  <div class="mi">Mail</div><div class="mi">Calendar</div><div class="mi">…</div>
+  <div class="sep"></div>
+  <div class="mi">Check for updates</div><div class="mi">Quit</div>
+ </div>
+ <div class="prefs">
+  <div class="grp">Appearance</div>
+  <div class="box">
+   <div class="r">Theme<div class="seg"><span>System</span><span class="on">Aurora</span></div></div>
+   <div class="r"><div>Mode <span class="tag">NEW</span><small>Aurora light or dark, or follow the system</small></div><div class="seg"><span>Auto</span><span>Light</span><span class="on">Dark</span></div></div>
+  </div>
+  <div class="grp">Language <span class="tag">NEW</span></div>
+  <div class="box">
+   <div class="r"><div>App language<small>Applied after restart</small></div><div class="dd">English ▾</div></div>
+  </div>
+  <div class="grp">Desktop widget <span class="tag">NEW</span></div>
+  <div class="box">
+   <div class="r"><div>Show Mail + Calendar on the desktop<small>Needs GNOME Shell; installed with the hub</small></div><div class="sw"></div></div>
+  </div>
+ </div>
+</div>
+</body></html>

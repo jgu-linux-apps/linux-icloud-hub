@@ -1,0 +1,26 @@
+[Desktop Entry]
+Type=Application
+Name=Linux iCloud Hub
+GenericName=iCloud Hub
+GenericName[pl]=Centrum iCloud
+Comment=One hub for your iCloud and Apple apps: today at a glance, search, install and update
+Comment[pl]=Jedno centrum dla aplikacji iCloud i Apple: dzień na jeden rzut oka, wyszukiwanie, instalacja i aktualizacje
+Exec=linux-icloud-hub
+Icon=io.github.jaro.LinuxIcloudHub
+Terminal=false
+Categories=Network;Utility;GTK;
+Keywords=icloud;apple;iphone;hub;mail;calendar;photos;imessage;music;search;update;
+StartupNotify=true
+StartupWMClass=io.github.jaro.LinuxIcloudHub
+X-GNOME-UsesNotifications=true
+Actions=search;apps;
+
+[Desktop Action search]
+Name=Search
+Name[pl]=Szukaj
+Exec=linux-icloud-hub --search
+
+[Desktop Action apps]
+Name=Apps and updates
+Name[pl]=Aplikacje i aktualizacje
+Exec=linux-icloud-hub --apps

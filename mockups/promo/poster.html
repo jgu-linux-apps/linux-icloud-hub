@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Linux iCloud Hub — In the making</title>
+<style>
+  @font-face { font-family: "UbuntuSansV"; src: url("file:///usr/share/fonts/truetype/ubuntu/UbuntuSans[wdth,wght].ttf"); font-weight: 100 900; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 2240px; }
+  body {
+    font-family: "UbuntuSansV", "Ubuntu Sans", "Cantarell", sans-serif;
+    color: #eef2ff; overflow: hidden; position: relative;
+    background:
+      radial-gradient(900px 600px at 12% 8%, rgba(168, 85, 247, .38), transparent 70%),
+      radial-gradient(900px 700px at 92% 18%, rgba(34, 211, 238, .30), transparent 70%),
+      radial-gradient(1100px 800px at 50% 105%, rgba(236, 72, 153, .22), transparent 70%),
+      linear-gradient(180deg, #0b1030 0%, #0a0f2a 55%, #0d0a26 100%);
+  }
+  /* aurora ribbons */
+  .ribbon { position: absolute; filter: blur(48px); opacity: .55; border-radius: 50%; }
+  .r1 { width: 1400px; height: 220px; left: -200px; top: 120px; transform: rotate(-8deg);
+        background: linear-gradient(90deg, transparent, #7c5cff, #22d3ee, transparent); }
+  .r2 { width: 1200px; height: 160px; right: -300px; top: 330px; transform: rotate(10deg);
+        background: linear-gradient(90deg, transparent, #22d3ee, #34d399, transparent); opacity: .35; }
+  .stars { position: absolute; inset: 0; background-image:
+      radial-gradient(1.5px 1.5px at 120px 80px, #fff8, transparent), radial-gradient(1px 1px at 420px 160px, #fff6, transparent),
+      radial-gradient(1.5px 1.5px at 820px 60px, #fff7, transparent), radial-gradient(1px 1px at 1180px 140px, #fff6, transparent),
+      radial-gradient(1.5px 1.5px at 1460px 90px, #fff8, transparent), radial-gradient(1px 1px at 300px 300px, #fff5, transparent),
+      radial-gradient(1px 1px at 1340px 360px, #fff5, transparent), radial-gradient(1.5px 1.5px at 700px 250px, #fff6, transparent); }
+
+  .wrap { position: relative; padding: 84px 96px 0; }
+  .top { display: flex; align-items: center; gap: 40px; }
+  .icon { width: 188px; height: 188px; filter: drop-shadow(0 18px 40px rgba(124, 92, 255, .55)); }
+  .tags { display: flex; gap: 14px; margin-bottom: 18px; }
+  .tag { font-size: 22px; font-weight: 800; letter-spacing: .22em; padding: 10px 20px; border-radius: 999px; }
+  .tag.making { color: #0b1030; background: linear-gradient(90deg, #fde047, #fb923c); box-shadow: 0 0 30px rgba(251, 146, 60, .45); }
+  .tag.new { color: #fff; border: 2px solid rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .06); }
+  h1 { font-size: 112px; line-height: 1; font-weight: 800; letter-spacing: -.02em;
+       background: linear-gradient(90deg, #ffffff 0%, #c4b5fd 45%, #67e8f9 100%); -webkit-background-clip: text; color: transparent; }
+  .tagline { margin-top: 22px; font-size: 38px; font-weight: 400; color: #c7d2fe; }
+  .tagline b { color: #fff; font-weight: 700; }
+
+  .hero { position: relative; margin: 40px auto 0; width: 1408px; }
+  .hero img { width: 100%; display: block; border-radius: 22px;
+              box-shadow: 0 40px 120px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .12), 0 0 90px rgba(124, 92, 255, .30); }
+  .hero .cap { display: block; margin: 0 0 20px 4px; }
+  .pill { display: inline-flex; width: max-content; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; padding: 10px 18px;
+          border-radius: 999px; color: #fff; background: linear-gradient(90deg, #7c5cff, #22b8e6); box-shadow: 0 10px 30px rgba(34, 184, 230, .35); }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 32px; margin-top: 48px; }
+  .card { background: rgba(255, 255, 255, .055); border: 1px solid rgba(255, 255, 255, .12); border-radius: 26px; padding: 20px;
+          display: flex; gap: 22px; align-items: center; }
+  .card .shot { flex: 0 0 380px; display: flex; justify-content: center; }
+  .card img { width: 100%; display: block; border-radius: 12px; box-shadow: 0 18px 50px rgba(0, 0, 0, .45); }
+  .card h3 { margin-top: 0; font-size: 29px; font-weight: 750; display: flex; align-items: center; gap: 12px; }
+  .card h3 .n { font-size: 18px; font-weight: 800; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+                background: linear-gradient(135deg, #8b5cf6, #22b8e6); }
+  .card p { margin-top: 10px; font-size: 22px; line-height: 1.4; color: #b8c2e6; }
+
+  .foot { position: absolute; left: 96px; right: 96px; bottom: 60px; gap: 40px; display: flex; justify-content: space-between; align-items: flex-end; }
+  .apps { display: flex; gap: 12px; flex-wrap: wrap; max-width: 820px; }
+  .chip { font-size: 21px; padding: 8px 16px; border-radius: 12px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12); color: #dbe2ff; }
+  .chip.soon { opacity: .55; border-style: dashed; }
+  .brand { text-align: right; }
+  .brand .s { font-size: 22px; color: #9aa6d6; }
+  .brand .u { font-size: 30px; font-weight: 700; color: #fff; margin-top: 6px; }
+</style>
+</head>
+<body>
+  <div class="ribbon r1"></div><div class="ribbon r2"></div><div class="stars"></div>
+  <div class="wrap">
+    <div class="top">
+      <img class="icon" src="icon.svg" alt="">
+      <div>
+        <div class="tags"><span class="tag making">IN THE MAKING</span><span class="tag new">NEW APP</span></div>
+        <h1>Linux iCloud Hub</h1>
+        <div class="tagline">Your whole <b>Apple world</b> on Linux. <b>One place.</b></div>
+      </div>
+    </div>
+
+    <div class="hero">
+      <span class="cap pill">☀ Today: mail, calendar, messages, calls, photos &amp; music at a glance</span>
+      <img src="today-dark-win.png" alt="">
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="shot"><img src="apps-light-win.png" alt=""></div>
+        <div><h3><span class="n">1</span>App center</h3>
+        <p>Install and update every iCloud app straight from GitHub. One click, verified packages.</p></div>
+      </div>
+      <div class="card">
+        <div class="shot"><img src="other-dark-win.png" alt=""></div>
+        <div><h3><span class="n">2</span>More apps &amp; live weather</h3>
+        <p>The whole JGu Linux Apps family in one tab, with the weather right where you are.</p></div>
+      </div>
+      <div class="card">
+        <div class="shot"><img src="search-light-win.png" alt=""></div>
+        <div><h3><span class="n">3</span>Search everything</h3>
+        <p>Ctrl+Alt+Space finds people, mail, messages and events. Then call, text or write.</p></div>
+      </div>
+      <div class="card">
+        <div class="shot"><img src="panel-dark-win.png" alt="" style="width: 74%;"></div>
+        <div><h3><span class="n">4</span>Quick panel in the tray</h3>
+        <p>Double-click the tray icon: nine live tiles with previews of every app.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="apps">
+      <span class="chip">Mail</span><span class="chip">Calendar &amp; Contacts</span><span class="chip">Photos</span>
+      <span class="chip">iMessage</span><span class="chip">iPhone Calls</span><span class="chip">Apple Music</span>
+      <span class="chip soon">Notes · soon</span><span class="chip soon">Drive · soon</span>
+    </div>
+    <div class="brand">
+      <div class="s">Free · Ubuntu &amp; GNOME · Light &amp; dark Aurora theme</div>
+      <div class="u">github.com/jgu-linux-apps</div>
+    </div>
+  </div>
+</body>
+</html>

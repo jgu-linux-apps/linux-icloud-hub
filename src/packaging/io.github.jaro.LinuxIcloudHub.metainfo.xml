@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.jaro.LinuxIcloudHub</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LicenseRef-proprietary</project_license>
+  <name>Linux iCloud Hub</name>
+  <summary>One hub for your iCloud and Apple apps</summary>
+  <developer id="io.github.jaro"><name>JGu</name></developer>
+  <description>
+    <p>A hub for the iCloud and Apple apps of the JGu Linux Apps series: a Today dashboard with mail,
+    calendar, reminders, messages, calls, photos and Apple Music, one tray icon, a search across
+    everything, and installing or updating every app from its latest GitHub release.</p>
+  </description>
+  <launchable type="desktop-id">io.github.jaro.LinuxIcloudHub.desktop</launchable>
+  <url type="homepage">https://github.com/jgu-linux-apps/linux-icloud-hub</url>
+  <releases><release version="0.4.0" date="2026-12-20"/><release version="0.3.3" date="2026-12-20"/><release version="0.3.2" date="2026-12-20"/><release version="0.3.1" date="2026-12-20"/><release version="0.3.0" date="2026-12-20"/><release version="0.2.2" date="2026-12-20"/><release version="0.2.1" date="2026-12-20"/><release version="0.2.0" date="2026-12-20"/><release version="0.1.2" date="2026-12-20"/><release version="0.1.1" date="2026-12-20"/><release version="0.1.0" date="2026-12-20"/></releases>
+  <content_rating type="oars-1.1"/>
+</component>

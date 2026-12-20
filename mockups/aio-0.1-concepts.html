@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><title>Linux iCloud All-in-One – 5 koncepcji</title>
+<style>
+:root{--bg:#0c0e1a;--bg2:#121528;--side:#0f1122;--rail:#0a0c17;--fg:#ecebff;--fg2:#a3a1c8;--fg3:#6c6a90;--line:rgba(255,255,255,.07);--hover:rgba(255,255,255,.05);--sel:rgba(168,85,247,.22);--accent:#a855f7;--accent2:#22d3ee;--card:#171a2e;--grad:linear-gradient(90deg,#a855f7,#22d3ee);--tb:linear-gradient(90deg,rgba(168,85,247,.60),rgba(34,211,238,.48));--glow:0 0 0 1px rgba(34,211,238,.55),0 0 20px rgba(34,211,238,.28);--winbg:radial-gradient(ellipse at 12% -5%,rgba(34,211,238,.16),transparent 55%),radial-gradient(ellipse at 100% 105%,rgba(168,85,247,.20),transparent 55%),#0c0e1a;--page:#05060d}
+body.light{--bg:#f4f1ff;--bg2:rgba(255,255,255,.75);--side:rgba(255,255,255,.45);--rail:rgba(255,255,255,.6);--fg:#1f1a3a;--fg2:#5a5480;--fg3:#8f8ab0;--line:rgba(60,40,140,.10);--hover:rgba(124,92,255,.07);--sel:rgba(124,92,255,.16);--accent:#7c5cff;--accent2:#22b8e6;--card:rgba(255,255,255,.85);--grad:linear-gradient(90deg,#7c5cff,#22b8e6);--tb:linear-gradient(90deg,#7c5cff,#22b8e6);--glow:0 0 0 1.5px rgba(124,92,255,.55),0 8px 22px rgba(124,92,255,.25);--winbg:linear-gradient(135deg,#f6f2ff 0%,#eef8ff 55%,#fff4f8 100%);--page:#e4e0f5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--fg);font:14px/1.4 Ubuntu,system-ui,sans-serif;padding:30px 30px 80px}
+h1{font-weight:500;margin:0 0 4px}h2.m{margin:46px 0 4px;font-weight:500;font-size:21px}
+h2.m small{font-size:13px;color:var(--accent2);font-weight:400;margin-left:8px}
+p.note{color:var(--fg2);max-width:1180px;margin:0 0 14px}
+ul.note{color:var(--fg2);max-width:1180px;margin:8px 0 0;padding-left:20px}ul.note li{margin:3px 0}
+.toggle{position:fixed;top:16px;right:20px;z-index:9;background:var(--grad);color:#fff;border:0;border-radius:18px;padding:7px 16px;font:inherit;cursor:pointer}
+nav.toc{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}nav.toc a{color:var(--fg2);text-decoration:none;border:1px solid var(--line);padding:4px 12px;border-radius:14px;font-size:13px}nav.toc a:hover{color:var(--fg);border-color:var(--accent)}
+
+/* window */
+.win{width:1180px;height:700px;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:var(--winbg);box-shadow:0 0 30px rgba(34,211,238,.15),0 20px 50px rgba(0,0,0,.35);margin:14px 0 6px;position:relative}
+.tb{height:40px;flex:none;background:var(--tb);display:flex;align-items:center;padding:0 12px;gap:10px;color:#fff}
+.tb .ttl{font-weight:500;font-size:13.5px;margin-right:6px;display:flex;align-items:center;gap:8px}
+.tb .search{width:340px;border-radius:8px;padding:5px 10px;background:rgba(0,0,0,.28);color:rgba(255,255,255,.75);font-size:12.5px}
+body.light .tb .search{background:rgba(255,255,255,.25)}
+.tb .sp{flex:1}.tb .ib{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:rgba(0,0,0,.18);font-size:13px}
+.tb .wc{display:flex;gap:8px;margin-left:8px}.tb .wc i{width:13px;height:13px;border-radius:50%;background:rgba(255,255,255,.55);display:block}
+.body{flex:1;display:flex;min-height:0}
+
+/* app icon tiles: navy tile + gradient rim + glyph (series dark icon) */
+.ai{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:17px;background:#141a3a;box-shadow:inset 0 0 0 1.5px rgba(34,211,238,.55),0 0 10px rgba(168,85,247,.25);flex:none;position:relative}
+body.light .ai{background:#fff;box-shadow:inset 0 0 0 1.5px rgba(124,92,255,.45),0 3px 10px rgba(124,92,255,.18)}
+.ai.sm{width:24px;height:24px;border-radius:7px;font-size:12px}
+.ai.lg{width:46px;height:46px;border-radius:12px;font-size:22px}
+.ai.off,.off{filter:grayscale(1);opacity:.38}
+.badge{position:absolute;top:-5px;right:-6px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#f0388f;color:#fff;font-size:10.5px;display:grid;place-items:center;font-weight:600}
+.badge.c{background:#22d3ee;color:#04202a}
+.soon{font-size:10px;text-transform:uppercase;letter-spacing:.05em;padding:2px 7px;border-radius:8px;border:1px dashed var(--fg3);color:var(--fg3);white-space:nowrap}
+
+/* rail */
+.rail{width:62px;flex:none;background:var(--rail);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:12px}
+.rail .on{box-shadow:var(--glow)}
+.rail .sep{width:28px;height:1px;background:var(--line)}
+.rail .bottom{margin-top:auto}
+
+/* panes */
+.pane{background:var(--side);border-right:1px solid var(--line);padding:12px 8px;font-size:13px;overflow:hidden;flex:none}
+.pane .g{font-size:11px;text-transform:uppercase;color:var(--fg3);margin:12px 10px 4px;letter-spacing:.04em}
+.pane .it{padding:6px 10px;border-radius:7px;color:var(--fg2);display:flex;align-items:center;gap:8px}
+.pane .it.on{background:var(--sel);color:var(--fg)}
+.pane .it .n{margin-left:auto;font-size:11.5px;color:var(--fg3)}.pane .it.on .n{color:var(--accent2)}
+.list{width:340px;flex:none;border-right:1px solid var(--line);overflow:hidden}
+.list .hd{padding:12px 14px 8px;display:flex;align-items:center;gap:8px}.list .hd b{font-weight:500;font-size:16px}
+.msg{padding:9px 14px;border-bottom:1px solid var(--line);font-size:12.5px;display:grid;grid-template-columns:1fr auto;gap:1px 8px}
+.msg .f{font-weight:500;font-size:13px}.msg .t{color:var(--fg3);font-size:11.5px}.msg .s{grid-column:1/3;color:var(--fg)}.msg .p{grid-column:1/3;color:var(--fg3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg.on{background:var(--sel)}.msg.unread .f::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent2);margin-right:6px;vertical-align:1px}
+.read{flex:1;padding:18px 22px;overflow:hidden;min-width:0}
+.read h3{margin:0 0 4px;font-weight:500;font-size:19px}.read .meta{color:var(--fg3);font-size:12.5px;margin-bottom:14px}
+.read p{color:var(--fg2);margin:0 0 10px;font-size:13.5px}
+.btn{display:inline-block;padding:6px 13px;border-radius:8px;background:var(--card);font-size:12.5px;border:1px solid var(--line);color:var(--fg)}
+.btn.p{background:var(--grad);color:#fff;border:0;box-shadow:0 0 14px rgba(168,85,247,.35)}
+.btn.ghost{background:transparent}
+.chip{display:inline-block;padding:4px 11px;border-radius:14px;background:var(--card);color:var(--fg2);margin:0 5px 5px 0;font-size:12px;border:1px solid var(--line)}.chip.on{background:var(--grad);color:#fff;border-color:transparent}
+.todo{width:290px;flex:none;border-left:1px solid var(--line);padding:14px;overflow:hidden;background:var(--side)}
+.todo h4{margin:0 0 8px;font-weight:500;font-size:13px;color:var(--fg2);text-transform:uppercase;letter-spacing:.04em;font-size:11.5px}
+.ev{display:flex;gap:9px;padding:7px 9px;border-radius:8px;background:var(--card);margin-bottom:6px;font-size:12.5px;border:1px solid var(--line)}
+.ev .bar{width:3px;border-radius:2px;background:var(--accent2);flex:none}.ev .bar.v{background:var(--accent)}.ev .bar.p{background:#f0388f}.ev .bar.o{background:#f5a524}
+.ev .tm{color:var(--fg3);font-size:11.5px}
+.np{display:flex;align-items:center;gap:10px;padding:9px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.cov{width:42px;height:42px;border-radius:7px;background:linear-gradient(135deg,#7c5cff,#22b8e6);flex:none}
+.prog{height:3px;border-radius:2px;background:var(--line);margin-top:6px;overflow:hidden}.prog i{display:block;height:100%;width:42%;background:var(--grad)}
+.statusbar{height:26px;flex:none;border-top:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 12px;font-size:11.5px;color:var(--fg3)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#34d399;margin-right:5px}.dot.w{background:#f5a524}.dot.x{background:var(--fg3)}
+
+/* dashboard */
+.dash{flex:1;padding:20px 24px;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:120px;gap:14px;overflow:hidden}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;overflow:hidden;position:relative}
+.tile:hover{box-shadow:var(--glow)}
+.tile .th{display:flex;align-items:center;gap:9px;margin-bottom:8px}.tile .th b{font-weight:500;font-size:13.5px}.tile .th .soon,.tile .th .go{margin-left:auto}
+.tile .go{color:var(--fg3);font-size:12px}
+.tile .big{font-size:30px;font-weight:500;line-height:1}.tile .sub{color:var(--fg3);font-size:12px}
+.tile .ln{font-size:12.5px;color:var(--fg2);padding:3px 0;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tile .ln:last-child{border:0}
+.tile .ln b{color:var(--fg);font-weight:500}
+.w2{grid-column:span 2}.h2{grid-row:span 2}.h3{grid-row:span 3}
+.ph{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.ph i{display:block;aspect-ratio:1;border-radius:7px}
+.greet{grid-column:span 4;display:flex;align-items:flex-end;justify-content:space-between;background:transparent;border:0;padding:4px 2px}
+.greet h2{margin:0;font-weight:500;font-size:26px}.greet h2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* app center */
+.ac{flex:1;padding:20px 26px;overflow:hidden}
+.ac h3{margin:0 0 4px;font-weight:500;font-size:20px}
+.row{display:grid;grid-template-columns:54px 1fr 150px 150px 170px;align-items:center;gap:14px;padding:6px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-bottom:6px}
+.row .nm b{font-weight:500;font-size:14px}.row .nm div{color:var(--fg3);font-size:12px}
+.row .v{font-size:12.5px;color:var(--fg2)}.row .v small{display:block;color:var(--fg3);font-size:11px}
+.row .v .up{color:var(--accent2)}
+.row .act{text-align:right}
+.acct{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 12px}
+.acct .tile{padding:12px 14px}
+.kv{font-size:12px;color:var(--fg3)}.kv b{color:var(--fg);font-weight:500}
+
+/* timeline */
+.tl{flex:1;overflow:hidden;padding:4px 0}
+.ti{display:grid;grid-template-columns:36px 1fr auto;gap:10px;padding:9px 16px;border-bottom:1px solid var(--line);align-items:start}
+.ti.on{background:var(--sel)}
+.ti .tt{font-size:13px}.ti .tt b{font-weight:500}.ti .tp{color:var(--fg3);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ti .tm{color:var(--fg3);font-size:11.5px}
+.day{padding:10px 16px 4px;font-size:11px;text-transform:uppercase;color:var(--fg3);letter-spacing:.05em}
+.person{width:380px;flex:none;border-left:1px solid var(--line);padding:18px;overflow:hidden;background:var(--side)}
+.av{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#f0388f,#a855f7);display:grid;place-items:center;font-size:24px;color:#fff;font-weight:500;box-shadow:0 0 18px rgba(240,56,143,.35)}
+.qa{display:flex;gap:8px;margin:12px 0 14px}.qa .ai{cursor:pointer}
+.bub{max-width:80%;padding:7px 11px;border-radius:14px;font-size:12.5px;margin:4px 0}.bub.in{background:var(--card);border:1px solid var(--line)}.bub.out{background:#2b7bff;color:#fff;margin-left:auto}
+.compose{display:flex;gap:6px;margin-top:8px}.compose div{flex:1;border-radius:16px;border:1px solid var(--line);padding:6px 12px;color:var(--fg3);font-size:12.5px;background:var(--card)}
+
+/* concept 5 */
+.desk{width:1180px;height:700px;border-radius:12px;overflow:hidden;position:relative;margin:14px 0 6px;background:radial-gradient(ellipse at 30% 10%,rgba(34,211,238,.25),transparent 50%),radial-gradient(ellipse at 80% 90%,rgba(168,85,247,.35),transparent 55%),#070814;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+body.light .desk{background:radial-gradient(ellipse at 30% 10%,rgba(34,184,230,.25),transparent 50%),radial-gradient(ellipse at 80% 90%,rgba(124,92,255,.30),transparent 55%),#dcd6f5}
+.topbar{height:28px;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12.5px;position:relative}
+.topbar .tray{position:absolute;right:10px;display:flex;gap:12px;align-items:center}
+.topbar .tray .me{width:20px;height:20px;border-radius:6px;background:#141a3a;box-shadow:inset 0 0 0 1.5px #22d3ee;display:grid;place-items:center;font-size:11px;position:relative}
+.topbar .tray .me .badge{transform:scale(.8);top:-6px;right:-8px}
+.pop{position:absolute;top:36px;right:14px;width:380px;border-radius:16px;background:var(--bg);border:1px solid var(--line);box-shadow:0 20px 40px rgba(0,0,0,.45),0 0 24px rgba(34,211,238,.18);padding:14px;font-size:13px}
+.pop .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 12px;text-align:center;font-size:11px;color:var(--fg2)}
+.pop .grid .ai{margin:0 auto 4px}
+.pop .sec{font-size:11px;text-transform:uppercase;color:var(--fg3);margin:10px 0 6px;letter-spacing:.04em}
+.spot{position:absolute;top:120px;left:110px;width:620px;border-radius:16px;background:var(--bg);border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.5),var(--glow);overflow:hidden}
+.spot .q{padding:14px 18px;font-size:18px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center}
+.spot .q span{color:var(--fg3);font-size:12px;margin-left:auto;border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+.spot .grp{padding:6px 10px}.spot .grp .gt{font-size:11px;text-transform:uppercase;color:var(--fg3);padding:6px 8px 3px;letter-spacing:.04em}
+.spot .r{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:9px;font-size:13px}.spot .r.on{background:var(--sel)}.spot .r small{color:var(--fg3);margin-left:auto;font-size:11.5px}
+.spot .ft{border-top:1px solid var(--line);padding:8px 16px;font-size:11.5px;color:var(--fg3);display:flex;gap:16px}
+.mini{position:absolute;bottom:22px;left:24px;width:400px;border-radius:14px;background:var(--bg);border:1px solid var(--line);padding:12px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.notif{position:absolute;top:44px;left:50%;transform:translateX(-50%);width:420px;border-radius:14px;background:var(--bg);border:1px solid var(--line);padding:10px 12px;box-shadow:0 14px 30px rgba(0,0,0,.4);display:flex;gap:10px;align-items:center;font-size:12.5px;opacity:.0}
+.legend{font-size:12px;color:var(--fg3)}
+</style></head>
+<body>
+<button class="toggle" onclick="document.body.classList.toggle('light')">☀ / ☾ motyw</button>
+
+<h1>Linux iCloud All-in-One <span style="color:var(--fg3);font-size:16px">– 5 koncepcji „one app to rule them all”</span></h1>
+<p class="note">Wspólna podstawa każdej koncepcji: <b>hub</b> nad całą rodziną Apple w serii JGu Linux Apps. Mail, Kalendarz (z Kontaktami i Przypomnieniami), Zdjęcia, iMessage, Połączenia z iPhone'a, Apple Music, a <b>Linux iCloud Drive</b> na razie wyszarzony jako „wkrótce”. Hub instaluje i aktualizuje apki z najnowszego wydania na GitHubie (jgu-linux-apps) i ma jedno wspólne konto. Motyw Aurora: przełącznik w prawym górnym rogu.</p>
+<nav class="toc"><a href="#k1">1 · Outlook Classic</a><a href="#k2">2 · Dzisiaj (pulpit)</a><a href="#k3">3 · Centrum aplikacji</a><a href="#k4">4 · Wszystko w jednym strumieniu</a><a href="#k5">5 · Zasobnik + Spotlight</a></nav>
+
+<!-- ============ 1 ============ -->
+<h2 class="m" id="k1">1 · Outlook Classic <small>jedno okno, pasek modułów po lewej</small></h2>
+<p class="note">Prawie jak Outlook: wąski pasek z ikonami modułów, panel folderów, lista, podgląd, a po prawej stały panel <b>„Mój dzień”</b> z najbliższymi wydarzeniami, przypomnieniami, ostatnimi SMS-ami i tym, co gra. Każdy moduł to osobna apka z serii, wyświetlana w tym samym oknie. Jeśli apki nie ma, w miejscu modułu pojawia się przycisk „Zainstaluj z GitHuba”.</p>
+<div class="win">
+  <div class="tb"><div class="ttl"><span class="ai sm">☁</span>iCloud All-in-One</div><div class="search">🔍 Szukaj w poczcie, kalendarzu, kontaktach, wiadomościach…</div><div class="sp"></div><div class="ib">⟳</div><div class="ib">⚙</div><div class="wc"><i></i><i></i><i></i></div></div>
+  <div class="body">
+    <div class="rail">
+      <div class="ai on">✉<span class="badge">12</span></div>
+      <div class="ai">📅</div>
+      <div class="ai">👤</div>
+      <div class="ai">✅<span class="badge c">3</span></div>
+      <div class="ai">🖼</div>
+      <div class="sep"></div>
+      <div class="ai">💬<span class="badge">2</span></div>
+      <div class="ai">📞<span class="badge">1</span></div>
+      <div class="ai">🎵</div>
+      <div class="sep"></div>
+      <div class="ai off" title="Linux iCloud Drive – wkrótce">🗂</div>
+      <div class="ai bottom" title="Centrum aplikacji">⬇<span class="badge c">1</span></div>
+    </div>
+    <div class="pane" style="width:200px">
+      <div class="g">Ulubione</div>
+      <div class="it on">📥 Odebrane <span class="n">12</span></div>
+      <div class="it">⭐ Oznaczone <span class="n">4</span></div>
+      <div class="it">📤 Wysłane</div>
+      <div class="g">iCloud</div>
+      <div class="it">📝 Robocze <span class="n">1</span></div>
+      <div class="it">🗄 Archiwum</div>
+      <div class="it">🗑 Kosz</div>
+      <div class="it">🚫 Śmieci <span class="n">7</span></div>
+      <div class="g">Foldery</div>
+      <div class="it">📁 Faktury</div>
+      <div class="it">📁 Podróże</div>
+    </div>
+    <div class="list">
+      <div class="hd"><b>Odebrane</b><span class="chip on" style="margin:0 0 0 auto">Wszystkie</span><span class="chip" style="margin:0">Nieprzeczytane</span></div>
+      <div class="msg unread on"><span class="f">LOT Polish Airlines</span><span class="t">09:41</span><span class="s">Twoja karta pokładowa WAW → LIS</span><span class="p">Odprawa online zakończona. Lot LO 433, wylot 14:05…</span></div>
+      <div class="msg unread"><span class="f">Anna Kowalska</span><span class="t">09:12</span><span class="s">Zdjęcia z soboty 📸</span><span class="p">Dodałam album „Mazury 2026” do udostępnionych…</span></div>
+      <div class="msg"><span class="f">Apple</span><span class="t">wczoraj</span><span class="s">Twój rachunek za iCloud+</span><span class="p">iCloud+ 200 GB – 12,99 zł…</span></div>
+      <div class="msg unread"><span class="f">GitHub</span><span class="t">wczoraj</span><span class="s">[jgu-linux-apps] New release v0.3.5</span><span class="p">linux-icloud-mail v0.3.5 has been published…</span></div>
+      <div class="msg"><span class="f">Marek Nowak</span><span class="t">pt</span><span class="s">Re: Spotkanie w czwartek</span><span class="p">Pasuje mi 10:00, wyślę zaproszenie…</span></div>
+      <div class="msg"><span class="f">Allegro</span><span class="t">pt</span><span class="s">Paczka w drodze</span><span class="p">Przesyłka dotrze jutro do Paczkomatu…</span></div>
+    </div>
+    <div class="read">
+      <h3>Twoja karta pokładowa WAW → LIS</h3>
+      <div class="meta">LOT Polish Airlines · dziś 09:41 · do: ja@icloud.com</div>
+      <div style="display:flex;gap:6px;margin-bottom:14px"><span class="btn">↩ Odpowiedz</span><span class="btn">🗄 Archiwizuj</span><span class="btn">🗑</span><span class="btn p">📅 Dodaj do kalendarza</span></div>
+      <p>Szanowny Pasażerze, odprawa online została zakończona. W załączniku karta pokładowa.</p>
+      <div class="ev" style="max-width:360px"><div class="bar v"></div><div><b>LO 433 Warszawa → Lizbona</b><div class="tm">pon. 22 gru · 14:05–18:10 · wykryto w wiadomości</div></div></div>
+      <p style="margin-top:14px">📎 boarding-pass.pdf · 84 KB</p>
+    </div>
+    <div class="todo">
+      <h4>Mój dzień · nd 20 gru</h4>
+      <div class="ev"><div class="bar"></div><div><b>Kolacja u rodziców</b><div class="tm">18:00–21:00 · Rodzina</div></div></div>
+      <div class="ev"><div class="bar p"></div><div><b>Urodziny: Kasia</b><div class="tm">cały dzień · z Kontaktów</div></div></div>
+      <h4 style="margin-top:14px">Przypomnienia</h4>
+      <div class="ev"><div class="bar o"></div><div>☐ Kupić prezenty<div class="tm">dziś</div></div></div>
+      <div class="ev"><div class="bar o"></div><div>☐ Odprawa LO 433<div class="tm">pon. 08:00</div></div></div>
+      <h4 style="margin-top:14px">iPhone</h4>
+      <div class="ev"><div class="bar" style="background:#34d399"></div><div>💬 <b>Tomek:</b> Będę o 18 👍<div class="tm">2 min temu · iMessage</div></div></div>
+      <div class="ev"><div class="bar p"></div><div>📞 Nieodebrane: <b>Mama</b><div class="tm">10:22 · <span style="color:var(--accent2)">Oddzwoń</span></div></div></div>
+      <h4 style="margin-top:14px">Teraz gra</h4>
+      <div class="np"><div class="cov"></div><div style="flex:1;min-width:0;font-size:12.5px"><b>Midnight City</b><div class="tm" style="color:var(--fg3)">M83</div><div class="prog"><i></i></div></div><span>⏯</span></div>
+    </div>
+  </div>
+  <div class="statusbar"><span><span class="dot"></span>iCloud: połączono (ja@icloud.com)</span><span><span class="dot"></span>iPhone 16: Bluetooth</span><span><span class="dot w"></span>1 aktualizacja: Mail 0.3.5</span><span style="margin-left:auto">Drive: wkrótce</span></div>
+</div>
+<ul class="note"><li><b>Plusy:</b> znajomy układ, najwięcej informacji na ekranie, wszystko pod jednym skrótem klawiszowym (Ctrl+1…8).</li><li><b>Wyzwanie:</b> moduły trzeba wydzielić z apek jako biblioteki (wspólny pakiet), żeby działały w jednym oknie. To największy nakład pracy.</li></ul>
+
+<!-- ============ 2 ============ -->
+<h2 class="m" id="k2">2 · Dzisiaj <small>pulpit z kafelkami, klik otwiera moduł</small></h2>
+<p class="note">Ekran startowy to pulpit „na jeden rzut oka”. Każdy kafelek to podgląd z innej apki. Kliknięcie w kafelek rozwija moduł w tym samym oknie (wtedy wygląda jak w koncepcji 1) albo otwiera osobną apkę. Kafelek Drive jest wyszarzony z etykietą „wkrótce”.</p>
+<div class="win">
+  <div class="tb"><div class="ttl"><span class="ai sm">☁</span>iCloud All-in-One</div><div class="search">🔍 Szukaj wszędzie (Ctrl+K)</div><div class="sp"></div><span class="chip on" style="margin:0">Dzisiaj</span><span class="chip" style="margin:0;background:rgba(0,0,0,.2);color:#fff;border:0">Moduły</span><span class="chip" style="margin:0;background:rgba(0,0,0,.2);color:#fff;border:0">Aplikacje</span><div class="ib">⚙</div><div class="wc"><i></i><i></i><i></i></div></div>
+  <div class="dash">
+    <div class="tile greet"><div><div class="sub">niedziela, 20 grudnia</div><h2>Dzień dobry, <span>Jarek</span></h2></div><div class="sub">☁ 142 / 200 GB · 📱 iPhone 16 połączony · <span style="color:var(--accent2)">1 aktualizacja</span></div></div>
+    <div class="tile h2"><div class="th"><span class="ai sm">✉</span><b>Poczta</b><span class="go">→</span></div><div class="big">12</div><div class="sub" style="margin-bottom:8px">nieprzeczytanych</div><div class="ln"><b>LOT</b> · Karta pokładowa WAW → LIS</div><div class="ln"><b>Anna K.</b> · Zdjęcia z soboty</div><div class="ln"><b>GitHub</b> · New release v0.3.5</div><div class="ln"><b>Marek N.</b> · Re: Spotkanie</div></div>
+    <div class="tile w2 h2"><div class="th"><span class="ai sm">📅</span><b>Kalendarz</b><span class="go">tydzień →</span></div>
+      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;font-size:11.5px;color:var(--fg3);text-align:center">
+        <div>pon<br><b style="color:var(--fg);font-size:15px">21</b></div><div>wt<br><b style="color:var(--fg);font-size:15px">22</b></div><div>śr<br><b style="color:var(--fg);font-size:15px">23</b></div><div>czw<br><b style="color:var(--fg);font-size:15px">24</b></div><div>pt<br><b style="color:var(--fg);font-size:15px">25</b></div><div>sob<br><b style="color:var(--fg);font-size:15px">26</b></div><div style="color:var(--accent2)">nd<br><b style="font-size:15px">20</b></div>
+      </div>
+      <div class="ev" style="margin-top:10px"><div class="bar"></div><div><b>Kolacja u rodziców</b> <span class="tm">dziś 18:00</span></div></div>
+      <div class="ev"><div class="bar v"></div><div><b>LO 433 → Lizbona</b> <span class="tm">pon 14:05</span></div></div>
+      <div class="ev"><div class="bar p"></div><div><b>Wigilia</b> <span class="tm">czw · cały dzień</span></div></div>
+    </div>
+    <div class="tile h2"><div class="th"><span class="ai sm">💬</span><b>Wiadomości</b><span class="go">→</span></div><div class="ln"><b>Tomek</b> · Będę o 18 👍</div><div class="ln"><b>Mama</b> · Zadzwoń jak możesz</div><div class="ln"><b>+48 600…</b> · Kod: 4821</div><div class="sub" style="margin-top:8px">przez iPhone · Bluetooth</div></div>
+    <div class="tile w2 h2"><div class="th"><span class="ai sm">🖼</span><b>Zdjęcia</b><span class="sub">· Wspomnienie: rok temu</span><span class="go">→</span></div><div class="ph">
+      <i style="background:linear-gradient(135deg,#f5a524,#f0388f)"></i><i style="background:linear-gradient(135deg,#22d3ee,#2b7bff)"></i><i style="background:linear-gradient(135deg,#34d399,#22b8e6)"></i><i style="background:linear-gradient(135deg,#a855f7,#22d3ee)"></i>
+      <i style="background:linear-gradient(135deg,#2b7bff,#a855f7)"></i><i style="background:linear-gradient(135deg,#f0388f,#a855f7)"></i><i style="background:linear-gradient(135deg,#f5a524,#34d399)"></i><i style="background:linear-gradient(135deg,#7c5cff,#f0388f)"></i></div></div>
+    <div class="tile"><div class="th"><span class="ai sm">📞</span><b>Połączenia</b></div><div class="ln">⤺ <b>Mama</b> · 10:22 · <span style="color:var(--accent2)">Oddzwoń</span></div><div class="ln">↗ Marek N. · wczoraj</div></div>
+    <div class="tile"><div class="th"><span class="ai sm">✅</span><b>Przypomnienia</b></div><div class="ln">☐ Kupić prezenty</div><div class="ln">☐ Odprawa LO 433</div></div>
+    <div class="tile"><div class="th"><span class="ai sm">🎵</span><b>Apple Music</b></div><div class="np" style="padding:0;border:0;background:none"><div class="cov" style="width:34px;height:34px"></div><div style="font-size:12px;min-width:0"><b>Midnight City</b><div style="color:var(--fg3)">M83 · ⏮ ⏯ ⏭</div></div></div></div>
+    <div class="tile off"><div class="th"><span class="ai sm">🗂</span><b>iCloud Drive</b><span class="soon">wkrótce</span></div><div class="sub">Linux iCloud Drive – w przygotowaniu</div></div>
+  </div>
+</div>
+<ul class="note"><li><b>Plusy:</b> działa od razu na istniejących apkach. Hub tylko czyta dane (np. przez bridge, D-Bus albo wspólny cache), a resztę robią apki.</li><li><b>Wyzwanie:</b> każda apka musi wystawiać „podgląd” w jednym, wspólnym formacie. Kafelki można przestawiać i ukrywać.</li></ul>
+
+<!-- ============ 3 ============ -->
+<h2 class="m" id="k3">3 · Centrum aplikacji i konta <small>instalacja / aktualizacja z GitHuba + jedno logowanie</small></h2>
+<p class="note">Serce huba, wspólne dla wszystkich koncepcji. Lista apek z rodziny Apple: wersja zainstalowana, najnowsza wersja na GitHubie, przyciski Zainstaluj / Aktualizuj / Otwórz oraz lista zmian z opisu wydania. Instalacja przez pkexec + apt, żeby zależności doinstalowały się same. U góry wspólne konto: hasło do aplikacji (Mail, Kalendarz, Kontakty), sesja iCloud z 2FA (Zdjęcia, Drive), iPhone przez Bluetooth (iMessage, Połączenia) i Apple ID dla Music. <i>Wersje poniżej są przykładowe.</i></p>
+<div class="win">
+  <div class="tb"><div class="ttl"><span class="ai sm">☁</span>iCloud All-in-One · Aplikacje</div><div class="sp"></div><span class="btn" style="background:rgba(0,0,0,.2);color:#fff;border:0">⟳ Sprawdź teraz</span><span class="btn" style="background:rgba(255,255,255,.95);color:#5b3fd8;border:0">⬇ Aktualizuj wszystko (1)</span><div class="wc"><i></i><i></i><i></i></div></div>
+  <div class="body">
+    <div class="pane" style="width:210px">
+      <div class="g">Hub</div>
+      <div class="it">🏠 Dzisiaj</div>
+      <div class="it on">⬇ Aplikacje <span class="n">1</span></div>
+      <div class="it">🔑 Konto i logowanie</div>
+      <div class="it">🔔 Powiadomienia</div>
+      <div class="it">🎨 Wygląd</div>
+      <div class="g">Źródło</div>
+      <div class="it" style="font-size:12px">github.com/<br>jgu-linux-apps</div>
+      <div class="it" style="font-size:12px">Sprawdzanie: co 6 h</div>
+    </div>
+    <div class="ac">
+      <div class="acct">
+        <div class="tile"><div class="th"><span class="ai sm">🔑</span><b>Hasło do aplikacji</b><span class="go"><span class="dot"></span></span></div><div class="kv">ja@icloud.com · <b>Mail · Kalendarz · Kontakty</b></div><div class="kv" style="margin-top:6px">Keyring GNOME · <span style="color:var(--accent2)">Zmień</span></div></div>
+        <div class="tile"><div class="th"><span class="ai sm">🛡</span><b>Sesja iCloud (2FA)</b><span class="go"><span class="dot w"></span></span></div><div class="kv"><b>Zdjęcia · Drive</b> · wygasa za 9 dni</div><div class="kv" style="margin-top:6px"><span style="color:var(--accent2)">Odśwież (kod z iPhone'a)</span></div></div>
+        <div class="tile"><div class="th"><span class="ai sm">📱</span><b>iPhone 16</b><span class="go"><span class="dot"></span></span></div><div class="kv">Bluetooth · <b>iMessage · Połączenia</b></div><div class="kv" style="margin-top:6px">Bateria 78% · MAP + PBAP + HFP</div></div>
+      </div>
+      <div class="row"><span class="ai lg">✉</span><div class="nm"><b>Linux iCloud Mail</b><div>IMAP/SMTP, push, zasobnik</div></div><div class="v">0.3.4<small>zainstalowana</small></div><div class="v"><span class="up">0.3.5</span><small>GitHub · 19 gru</small></div><div class="act"><span class="btn p">⬆ Aktualizuj</span></div></div>
+      <div class="row"><span class="ai lg">📅</span><div class="nm"><b>Linux iCloud Calendar</b><div>Kalendarz, Kontakty, Przypomnienia</div></div><div class="v">0.1.13<small>zainstalowana</small></div><div class="v">0.1.13<small>aktualna ✓</small></div><div class="act"><span class="btn">Otwórz</span></div></div>
+      <div class="row"><span class="ai lg">🖼</span><div class="nm"><b>Linux iCloud Photos</b><div>Zdjęcia, mapa, AirPlay, Chromecast</div></div><div class="v">1.1.2<small>zainstalowana</small></div><div class="v">1.1.2<small>aktualna ✓</small></div><div class="act"><span class="btn">Otwórz</span></div></div>
+      <div class="row"><span class="ai lg">💬</span><div class="nm"><b>Linux iMessage</b><div>iMessage i SMS przez Bluetooth</div></div><div class="v">—<small>nie zainstalowano</small></div><div class="v">0.2.11<small>GitHub</small></div><div class="act"><span class="btn p">⬇ Zainstaluj</span></div></div>
+      <div class="row"><span class="ai lg">📞</span><div class="nm"><b>Linux iPhone Calls</b><div>Połączenia z iPhone'a, zestaw głośnomówiący</div></div><div class="v">0.1.11<small>zainstalowana</small></div><div class="v">0.1.11<small>aktualna ✓</small></div><div class="act"><span class="btn">Otwórz</span></div></div>
+      <div class="row"><span class="ai lg">🎵</span><div class="nm"><b>Linux Apple Music Player</b><div>Apple Music, MusicKit + Widevine</div></div><div class="v">1.1.1<small>zainstalowana</small></div><div class="v">1.1.1<small>aktualna ✓</small></div><div class="act"><span class="btn">Otwórz</span></div></div>
+      <div class="row off"><span class="ai lg">🗂</span><div class="nm"><b>Linux iCloud Drive</b><div>Pliki iCloud Drive w Nautilusie</div></div><div class="v">—</div><div class="v">—<small>w przygotowaniu</small></div><div class="act"><span class="soon">wkrótce</span></div></div>
+    </div>
+  </div>
+</div>
+<ul class="note"><li><b>Bezpieczeństwo:</b> hub pobiera tylko z <code>jgu-linux-apps</code> przez HTTPS. Jeśli wydanie zawiera <code>SHA256SUMS</code> (jak Apple Music), hub sprawdza sumę przed instalacją. Hasło administratora wpisujesz sam w oknie pkexec.</li><li><b>Wspólne logowanie:</b> hub zapisuje dane w keyringu pod nazwą, którą czytają apki. Wtedy logujesz się raz, a nie 4 razy.</li></ul>
+
+<!-- ============ 4 ============ -->
+<h2 class="m" id="k4">4 · Wszystko w jednym strumieniu <small>wspólna oś czasu + karta osoby</small></h2>
+<p class="note">Zamiast osobnych skrzynek jest jeden strumień: maile, iMessage/SMS, połączenia, zaproszenia z kalendarza, nowe zdjęcia w udostępnionych albumach. Filtry w formie „chipsów”. Po prawej <b>karta osoby</b>: wszystko z jednym kontaktem w jednym miejscu, czyli ostatnie maile, rozmowa, połączenia, wspólne wydarzenia i zdjęcia. Można od razu odpisać tym kanałem, którym przyszła wiadomość.</p>
+<div class="win">
+  <div class="tb"><div class="ttl"><span class="ai sm">☁</span>iCloud All-in-One</div><div class="search">🔍 Szukaj osoby, tematu, zdjęcia…</div><div class="sp"></div><div class="ib">⬇</div><div class="ib">⚙</div><div class="wc"><i></i><i></i><i></i></div></div>
+  <div class="body">
+    <div class="rail">
+      <div class="ai on">≋</div><div class="ai">✉</div><div class="ai">📅</div><div class="ai">👤</div><div class="ai">🖼</div><div class="ai">💬</div><div class="ai">📞</div><div class="ai">🎵</div><div class="sep"></div><div class="ai off">🗂</div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+      <div style="padding:12px 16px 6px"><span class="chip on">Wszystko</span><span class="chip">✉ Poczta 12</span><span class="chip">💬 Wiadomości 2</span><span class="chip">📞 Połączenia 1</span><span class="chip">📅 Zaproszenia</span><span class="chip">🖼 Zdjęcia</span><span class="chip">⭐ Ważne</span></div>
+      <div class="tl">
+        <div class="day">Dzisiaj</div>
+        <div class="ti on"><span class="ai sm">💬</span><div><div class="tt"><b>Anna Kowalska</b> · iMessage</div><div class="tp">Wrzuciłam zdjęcia z Mazur, zobacz! 😍</div></div><span class="tm">09:58</span></div>
+        <div class="ti"><span class="ai sm">🖼</span><div><div class="tt"><b>Anna Kowalska</b> dodała 24 zdjęcia · „Mazury 2026”</div><div class="tp">Udostępniony album</div></div><span class="tm">09:55</span></div>
+        <div class="ti"><span class="ai sm">✉</span><div><div class="tt"><b>LOT Polish Airlines</b> · Karta pokładowa WAW → LIS</div><div class="tp">Odprawa online zakończona · 📅 wykryto lot</div></div><span class="tm">09:41</span></div>
+        <div class="ti"><span class="ai sm">📞</span><div><div class="tt"><b>Mama</b> · nieodebrane</div><div class="tp" style="color:var(--accent2)">Oddzwoń · Napisz SMS</div></div><span class="tm">10:22</span></div>
+        <div class="ti"><span class="ai sm">📅</span><div><div class="tt"><b>Marek Nowak</b> zaprasza: Spotkanie czw 10:00</div><div class="tp"><span style="color:#34d399">Akceptuj</span> · Może · Odrzuć</div></div><span class="tm">08:30</span></div>
+        <div class="day">Wczoraj</div>
+        <div class="ti"><span class="ai sm">⬇</span><div><div class="tt"><b>Hub</b> · Dostępna aktualizacja Mail 0.3.5</div><div class="tp">Kliknij, aby zaktualizować</div></div><span class="tm">18:04</span></div>
+        <div class="ti"><span class="ai sm">✉</span><div><div class="tt"><b>Apple</b> · Twój rachunek za iCloud+</div><div class="tp">iCloud+ 200 GB – 12,99 zł</div></div><span class="tm">11:20</span></div>
+      </div>
+    </div>
+    <div class="person">
+      <div style="display:flex;gap:14px;align-items:center"><div class="av">AK</div><div><b style="font-size:17px;font-weight:500">Anna Kowalska</b><div class="kv">anna@icloud.com · +48 601 234 567</div><div class="kv">🎂 14 marca</div></div></div>
+      <div class="qa"><span class="ai" title="Mail">✉</span><span class="ai" title="Wiadomość">💬</span><span class="ai" title="Zadzwoń">📞</span><span class="ai" title="Zaproś">📅</span><span class="ai" title="Wspólne zdjęcia">🖼</span></div>
+      <div class="kv" style="text-transform:uppercase;font-size:11px;letter-spacing:.04em;margin-bottom:4px">Rozmowa · iMessage</div>
+      <div class="bub in">Byliście już w Lizbonie?</div>
+      <div class="bub out">Lecimy w poniedziałek ✈️</div>
+      <div class="bub in">Wrzuciłam zdjęcia z Mazur, zobacz! 😍</div>
+      <div class="compose"><div>iMessage przez iPhone…</div><span class="btn p">➤</span></div>
+      <div class="kv" style="text-transform:uppercase;font-size:11px;letter-spacing:.04em;margin:14px 0 6px">Wspólne</div>
+      <div class="ph" style="grid-template-columns:repeat(5,1fr)"><i style="background:linear-gradient(135deg,#22d3ee,#2b7bff)"></i><i style="background:linear-gradient(135deg,#34d399,#22b8e6)"></i><i style="background:linear-gradient(135deg,#f5a524,#f0388f)"></i><i style="background:linear-gradient(135deg,#a855f7,#22d3ee)"></i><i style="background:linear-gradient(135deg,#2b7bff,#a855f7)"></i></div>
+      <div class="ln" style="font-size:12.5px;color:var(--fg2);margin-top:8px">✉ 3 maile w tym tygodniu · 📞 ostatnio 2 dni temu</div>
+    </div>
+  </div>
+</div>
+<ul class="note"><li><b>Plusy:</b> to coś, czego nie mają ani icloud.com, ani macOS. Kontakty z Kalendarza łączą maile, numery i zdjęcia w jedną osobę.</li><li><b>Wyzwanie:</b> wspólny indeks zdarzeń (lokalna baza SQLite), który apki zasilają. Strumień tylko pokazuje, a akcje wykonują apki.</li></ul>
+
+<!-- ============ 5 ============ -->
+<h2 class="m" id="k5">5 · Zasobnik + Spotlight <small>jedna ikona w panelu GNOME zamiast sześciu</small></h2>
+<p class="note">Hub żyje głównie w zasobniku. Jedna ikona z sumą powiadomień zastępuje osobne ikony Mail, Kalendarza, iMessage i Połączeń. Klik otwiera panel z szybkim podglądem i skrótami. <b>Ctrl+Alt+Spacja</b> otwiera globalne wyszukiwanie (w stylu Spotlight) po mailach, kontaktach, wydarzeniach, wiadomościach, zdjęciach i utworach. Z wyników można od razu działać: zadzwonić, odpisać albo odtworzyć. Okno z koncepcji 1 lub 2 otwiera się dopiero na żądanie.</p>
+<div class="desk">
+  <div class="topbar">nd 20 gru 10:31<div class="tray"><span>🔊</span><span>📶</span><span class="me">☁<span class="badge">15</span></span><span>🔋</span></div></div>
+  <div class="spot">
+    <div class="q">🔍 <b>anna</b><span>Ctrl+Alt+Spacja</span></div>
+    <div class="grp"><div class="gt">Kontakty</div>
+      <div class="r on"><div class="av" style="width:28px;height:28px;font-size:11px">AK</div><b style="font-weight:500">Anna Kowalska</b><span style="margin-left:auto;display:flex;gap:6px"><span class="ai sm">💬</span><span class="ai sm">📞</span><span class="ai sm">✉</span></span></div>
+    </div>
+    <div class="grp"><div class="gt">Wiadomości</div><div class="r"><span class="ai sm">💬</span>Wrzuciłam zdjęcia z Mazur, zobacz! 😍<small>dziś 09:58</small></div></div>
+    <div class="grp"><div class="gt">Poczta</div><div class="r"><span class="ai sm">✉</span>Zdjęcia z soboty 📸<small>dziś 09:12</small></div><div class="r"><span class="ai sm">✉</span>Re: Prezent dla Kasi<small>12 gru</small></div></div>
+    <div class="grp"><div class="gt">Zdjęcia</div><div class="r"><span class="ai sm">🖼</span>Album „Mazury 2026” · udostępniła Anna<small>24 zdjęcia</small></div></div>
+    <div class="grp"><div class="gt">Kalendarz</div><div class="r"><span class="ai sm">📅</span>Urodziny Anny<small>14 mar</small></div></div>
+    <div class="ft"><span>↵ otwórz</span><span>Ctrl+↵ zadzwoń</span><span>Alt+↵ napisz</span><span style="margin-left:auto" class="off">🗂 Drive – wkrótce</span></div>
+  </div>
+  <div class="pop">
+    <div style="display:flex;align-items:center;gap:10px"><span class="ai">☁</span><div><b style="font-weight:500">iCloud All-in-One</b><div class="kv"><span class="dot"></span>ja@icloud.com · <span class="dot"></span>iPhone 16</div></div><span class="btn" style="margin-left:auto">Otwórz okno</span></div>
+    <div class="grid">
+      <div><span class="ai">✉<span class="badge">12</span></span>Poczta</div><div><span class="ai">📅</span>Kalendarz</div><div><span class="ai">💬<span class="badge">2</span></span>Wiadomości</div><div><span class="ai">📞<span class="badge">1</span></span>Połączenia</div>
+      <div><span class="ai">🖼</span>Zdjęcia</div><div><span class="ai">🎵</span>Music</div><div><span class="ai">👤</span>Kontakty</div><div class="off"><span class="ai">🗂</span>Drive</div>
+    </div>
+    <div class="sec">Następne</div>
+    <div class="ev"><div class="bar"></div><div><b>Kolacja u rodziców</b> <span class="tm">18:00 · za 7 h</span></div></div>
+    <div class="sec">Teraz gra</div>
+    <div class="np"><div class="cov"></div><div style="flex:1;font-size:12.5px"><b>Midnight City</b><div style="color:var(--fg3)">M83</div><div class="prog"><i></i></div></div><span>⏮ ⏯ ⏭</span></div>
+    <div class="sec">Hub</div>
+    <div class="ev"><div class="bar o"></div><div>⬆ Mail 0.3.5 dostępny <span class="tm" style="color:var(--accent2)">· Aktualizuj</span></div></div>
+  </div>
+</div>
+<ul class="note"><li><b>Plusy:</b> porządek w panelu: jedna ikona zamiast sześciu (pasuje do linux-tray-apps-gnome). Wyszukiwanie przez wszystkie usługi naraz jest najszybszą drogą do czegokolwiek.</li><li><b>Wyzwanie:</b> apki muszą umieć działać „bez własnej ikony w zasobniku”, gdy hub jest zainstalowany (np. jedna flaga w ich konfiguracji).</li></ul>
+
+<h2 class="m">Jak to połączyć, czyli „to rule them all”</h2>
+<p class="note">Koncepcje się nie wykluczają. Proponowany kierunek: <b>3 (Centrum aplikacji + konto)</b> jako fundament w wersji 0.1, <b>2 (Dzisiaj)</b> jako ekran startowy, <b>1 (Outlook)</b> jako widok modułów po kliknięciu w kafelek, a <b>5 (zasobnik + Spotlight)</b> i <b>4 (strumień + karta osoby)</b> w kolejnych wersjach.</p>
+</body></html>

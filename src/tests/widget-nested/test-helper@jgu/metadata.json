@@ -1,0 +1,6 @@
+{
+  "uuid": "wny-test-helper@jgu",
+  "name": "Weather widget test helper (nested test shell only)",
+  "description": "Exposes Eval and Screenshot on the private D-Bus of the nested test shell. Never install it in a real session.",
+  "shell-version": ["51"]
+}

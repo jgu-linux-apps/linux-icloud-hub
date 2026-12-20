@@ -1,0 +1,9 @@
+{
+  "uuid": "linux-icloud-hub-widget@jgu",
+  "name": "Linux iCloud Hub widget",
+  "description": "Mail and Calendar on the desktop, under the windows, from the Linux iCloud Hub app.\n\n* The same Mail + Calendar frame as on the hub's Today page, Aurora light/dark\n* Drag it anywhere; click Mail or Calendar to open the app\n* Never goes online and never reads your mail itself: it shows what the hub last wrote, with its age\n\nRequires the linux-icloud-hub app.",
+  "shell-version": ["51"],
+  "url": "https://github.com/jgu-linux-apps/linux-icloud-hub",
+  "version-name": "0.4.0",
+  "settings-schema": "org.gnome.shell.extensions.linux-icloud-hub-widget"
+}
