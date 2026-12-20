@@ -9,7 +9,12 @@ One hub for the iCloud and Apple apps of the **JGu Linux Apps** series on Ubuntu
 It shows your day at a glance, puts one icon in the tray, searches across everything, and installs or
 updates every app of the family straight from its latest GitHub release.
 
-The interface is in Polish or English, following the system language.
+The interface is in Polish or English: like the system, or chosen in Preferences.
+
+**Download:** [linux-icloud-hub_0.4.0_all.deb](https://github.com/jgu-linux-apps/linux-icloud-hub/releases/latest)
+(latest release) · Ubuntu with GNOME
+
+![Linux iCloud Hub](mockups/promo/linux-icloud-hub-in-the-making.png)
 
 ## Features
 
