@@ -25,7 +25,11 @@ UUID = "linux-icloud-hub-widget@jgu"
 SNAPSHOT = os.path.join(CACHE_DIR, "widget.json")
 FORMAT = 1
 MAIL_ITEMS = 4
-EVENTS = 12
+EVENTS = 300        # all events of the next days (the day strip needs them); only a safety limit
+SCHEMA = "org.gnome.shell.extensions.linux-icloud-hub-widget"
+VIEWS = ("both", "mail", "calendar", "today")
+SIZES = ("small", "medium")
+EXTENSION_DIRS = (os.path.expanduser("~/.local/share/gnome-shell/extensions"), "/usr/share/gnome-shell/extensions")
 
 BUS_NAME = "org.gnome.Shell.Extensions"
 PATH = "/org/gnome/Shell/Extensions"
@@ -45,6 +49,11 @@ def _strings():
         "size": _("Size"), "small": _("Small"), "medium": _("Medium"), "hide": _("Hide widget"),
         "nomail": _("Open Mail once and sign in to see your inbox here."),
         "nocal": _("Open Calendar once and sign in to see your events here."),
+        "days_long": system.day_names(), "months": system.month_names(),
+        "upcoming": _("Upcoming"), "of": _("%d of %d"), "noday": _("No events on this day"),
+        "notoday": _("No more events today"), "unread_n": _("Unread: %d"), "nounread": _("No unread mail"),
+        "view": _("View"), "both": _("Mail and Calendar"), "only_mail": _("Mail only"),
+        "only_cal": _("Calendar only"), "view_today": _("Today"),
         "noapp": _("Not installed – install it from Linux iCloud Hub."),
         "nodata": _("Start Linux iCloud Hub to see your mail and calendar here"),
     }
@@ -71,8 +80,9 @@ def snapshot(glance, mode):
         out["mail"] = {"state": "nodata"}
     else:
         out["mail"] = {"state": "ok", "unread": int(m.get("unread") or 0),
-                       "items": [{"from": it.get("from") or "", "subject": it.get("subject") or "",
-                                  "when": system.when(it.get("time"))} for it in m.get("items", [])[:MAIL_ITEMS]]}
+                       "items": [{"uid": int(it.get("uid") or 0), "from": it.get("from") or "", "subject": it.get("subject") or "",
+                                  "when": system.when(it.get("time"))}
+                                 for it in m.get("items", [])[:MAIL_ITEMS]]}
 
     c = glance.get("cal")
     if not system.app_info(cal_info.desktop_id):
@@ -101,10 +111,25 @@ def write(glance, mode):
 
 
 def installed():
-    for base in (os.path.expanduser("~/.local/share/gnome-shell/extensions"), "/usr/share/gnome-shell/extensions"):
-        if os.path.isfile(os.path.join(base, UUID, "metadata.json")):
-            return True
-    return False
+    return any(os.path.isfile(os.path.join(base, UUID, "metadata.json")) for base in EXTENSION_DIRS)
+
+
+def settings():
+    """The widget's own GSettings (view, size), shared with its right-click menu; None when not available.
+    The schema is in the extension's folder, not in the system-wide ones."""
+    for base in EXTENSION_DIRS:
+        path = os.path.join(base, UUID, "schemas")
+        if not os.path.isfile(os.path.join(path, "gschemas.compiled")):
+            continue
+        try:
+            source = Gio.SettingsSchemaSource.new_from_directory(path, Gio.SettingsSchemaSource.get_default(), False)
+        except GLib.Error as e:
+            log.warning("widget settings: %s", e.message)
+            continue
+        schema = source.lookup(SCHEMA, False)
+        # an older copy of the extension has no view: a missing key would abort the program
+        return Gio.Settings.new_full(schema, None, None) if schema and schema.has_key("view") else None
+    return None
 
 
 def _is_on(info):

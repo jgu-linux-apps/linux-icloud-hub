@@ -134,7 +134,8 @@ def mail_summary(limit=4):
     except sqlite3.Error:
         return None
     return {"unread": unread,
-            "items": [{"from": (n or a or "").strip(), "subject": s or "", "time": t} for _, n, a, s, t in rows]}
+            "items": [{"uid": u, "from": (n or a or "").strip(), "subject": s or "", "time": t}
+                      for u, n, a, s, t in rows]}
 
 
 def mail_search(q, limit=5):

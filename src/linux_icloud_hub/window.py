@@ -6,7 +6,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gio, Gtk  # noqa: E402
 
-from . import APP_NAME, shortcut  # noqa: E402
+from . import APP_NAME, shortcut, widget  # noqa: E402
 from .apps_page import AppsPage  # noqa: E402
 from .other_page import OtherPage  # noqa: E402
 from .i18n import _  # noqa: E402
@@ -115,7 +115,7 @@ def preferences(app, parent):
     page.add(lang)
 
     wg = Adw.PreferencesGroup(title=_("Desktop widget"))
-    wrow = Adw.SwitchRow(title=_("Show Mail and Calendar on the desktop"))
+    wrow = Adw.SwitchRow(title=_("Show the widget on the desktop"))
     w = app.widget
 
     def sync_widget():
@@ -131,6 +131,28 @@ def preferences(app, parent):
     sync_widget()
     hid = app.connect_widget_listener(sync_widget)
     wg.add(wrow)
+    ws = widget.settings()
+    ws_ids = []
+    if ws is not None:                      # the same choices as in the widget's right-click menu
+        def choice(title, subtitle, key, values, names):
+            row = Adw.ComboRow(title=title, subtitle=subtitle, model=Gtk.StringList.new(names))
+
+            def show(*_a):
+                value = ws.get_string(key)
+                row.set_selected(values.index(value) if value in values else 0)
+            show()
+            row.connect("notify::selected", lambda r, *_a: ws.get_string(key) == values[r.get_selected()]
+                        or ws.set_string(key, values[r.get_selected()]))
+            ws_ids.append(ws.connect("changed::" + key, show))
+            wg.add(row)
+        choice(_("View"), _("What the widget shows"), "view", widget.VIEWS,
+               [_("Mail and Calendar"), _("Mail only"), _("Calendar only"), _("Today")])
+        choice(_("Size"), "", "size", widget.SIZES, [_("Small"), _("Medium")])
+
+    def closed(*_a):
+        app.disconnect_widget_listener(hid)
+        while ws_ids:
+            ws.disconnect(ws_ids.pop())
     page.add(wg)
 
     beh = Adw.PreferencesGroup(title=_("Behaviour"))
@@ -157,11 +179,11 @@ def preferences(app, parent):
     if hasattr(Adw, "PreferencesDialog"):
         dlg = Adw.PreferencesDialog()
         dlg.add(page)
-        dlg.connect("closed", lambda *_: app.disconnect_widget_listener(hid))
+        dlg.connect("closed", closed)
         dlg.present(parent)
     else:
         dlg = Adw.PreferencesWindow(transient_for=parent, modal=True)
         dlg.add(page)
-        dlg.connect("close-request", lambda *_: app.disconnect_widget_listener(hid) or False)
+        dlg.connect("close-request", lambda *_: closed() or False)
         dlg.present()
     return dlg

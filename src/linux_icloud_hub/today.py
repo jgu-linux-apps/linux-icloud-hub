@@ -186,12 +186,11 @@ class TodayPage(Gtk.ScrolledWindow):
         grid.attach(self.t_music, 0, 2, 2, 1)
         grid.attach(self.t_drive, 2, 2, 2, 1)
 
-        for t, text in ((self.t_notes, _("Linux iCloud Notes is in the works.")),
-                        (self.t_drive, _("Linux iCloud Drive is in the works. It will appear here and in Apps."))):
-            t.add_css_class("off")
-            t.set_extra(label(_("coming soon").upper(), ("aio-soon",), ellipsize=False))
-            t.empty(text)
-            t.set_cursor(None)
+        t = self.t_drive
+        t.add_css_class("off")
+        t.set_extra(label(_("coming soon").upper(), ("aio-soon",), ellipsize=False))
+        t.empty(_("Linux iCloud Drive is in the works. It will appear here and in Apps."))
+        t.set_cursor(None)
 
         self.music = system.Music(lambda: GLib.idle_add(self._render_music))
         self.data = {}
@@ -227,13 +226,14 @@ class TodayPage(Gtk.ScrolledWindow):
             g += ", <span font_weight='bold' foreground='%s'>%s</span>" % (
                 "#22d3ee" if Adw.StyleManager.get_default().get_dark() else "#6d4dff", GLib.markup_escape_text(name))
         self.greet_lb.set_markup(g)
-        for t in (self.t_mail, self.t_cal, self.t_msg, self.t_photos, self.t_calls, self.t_music):
+        for t in (self.t_mail, self.t_cal, self.t_msg, self.t_photos, self.t_calls, self.t_notes, self.t_music):
             t.update_icon()
         self._render_mail(d.get("mail"))
         self._render_cal(d.get("cal"))
         self._render_msg(d.get("msg"))
         self._render_photos(d.get("photos"))
         self._render_calls(d.get("calls"))
+        self._render_notes()
         self._render_music()
         self.status_lb.set_text(("☁ %s  · " % d["account"]) if d.get("account") else "")
         self.status_lb.set_visible(bool(d.get("account")))
@@ -446,6 +446,21 @@ class TodayPage(Gtk.ScrolledWindow):
         arrows = {"missed": "⤺", "received": "↙", "dialed": "↗"}
         for it in c["items"]:
             t.line(arrows.get(it["type"], "") + " " + it["who"], "", system.when(it["time"]))
+
+    def _render_notes(self):
+        """Notes keeps nothing readable on disk (only WebKit's cache and its cookies; the notes stay in
+        iCloud), so the tile has no preview: one short line and an Open button."""
+        t = self.t_notes
+        if not t.installed:
+            return t.not_installed()
+        clear(t.body)
+        t.set_extra(None)
+        t.body.append(label(_("Your notes stay in iCloud. Open the app to read and write them."),
+                            ("aio-dim", "aio-small"), wrap=True, lines=3))
+        b = Gtk.Button(label=_("Open"), halign=Gtk.Align.START, margin_top=8)
+        b.add_css_class("pill")
+        b.connect("clicked", lambda *_: system.launch(t.info.desktop_id))
+        t.body.append(b)
 
     def _render_music(self):
         t = self.t_music

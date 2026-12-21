@@ -117,7 +117,8 @@ def _pick_assets(package, assets):
 
 
 def fetch_latest(package, timeout=15):
-    """Latest release info: {tag, version, date, notes, url, deb, sums}; None when the repo has no release.
+    """Latest release info: {tag, version, date, notes, url, deb, sums}; None when the repo has no release
+    yet (or does not exist yet): callers show "No release yet" instead of failing.
     Uses ETags, so repeated checks within GitHub's rate limit cost nothing."""
     cache = _load_cache()
     entry = cache.get(package, {})
@@ -132,7 +133,10 @@ def fetch_latest(package, timeout=15):
     except urllib.error.HTTPError as e:
         if e.code == 304:
             return entry.get("release")
-        if e.code == 404:
+        if e.code == 404:          # no release published yet: forget an older cached one
+            if package in cache:
+                cache.pop(package)
+                _save_cache(cache)
             return None
         if e.code in (403, 429):
             raise UpdateError("rate_limited")

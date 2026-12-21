@@ -4,7 +4,11 @@ Usage: python3 tests/shots.py OUT_DIR [light|dark] [today|apps|search]
 One page per run (multi-page runs can hang the renderer).
 """
 import os
+import shutil
+import subprocess
 import sys
+
+os.environ["GSETTINGS_BACKEND"] = "memory"    # never write the user's real settings
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
@@ -31,6 +35,11 @@ migrate.run = lambda: False
 from linux_icloud_hub import widget as _widget  # noqa: E402
 _widget.CACHE_DIR = OUT                    # the widget snapshot goes to OUT, not ~/.cache
 _widget.SNAPSHOT = os.path.join(OUT, "widget.json")
+_ext = os.path.join(OUT, "extensions", _widget.UUID)      # the widget from this source tree
+shutil.copytree(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "widget-extension"), _ext,
+                dirs_exist_ok=True)
+subprocess.run(["glib-compile-schemas", os.path.join(_ext, "schemas")], check=True)
+_widget.EXTENSION_DIRS = (os.path.join(OUT, "extensions"),)
 
 from linux_icloud_hub import app as appmod  # noqa: E402
 

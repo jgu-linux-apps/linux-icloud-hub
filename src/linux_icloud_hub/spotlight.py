@@ -57,7 +57,7 @@ class SearchWindow(Adw.ApplicationWindow):
         self.list.connect("row-activated", lambda _l, row: self._activate(row))
         sc.set_child(self.list)
         box.append(sc)
-        foot = label(_("↵ open   ↑↓ choose   Esc close   ·   Notes and Drive: coming soon"),
+        foot = label(_("↵ open   ↑↓ choose   Esc close   ·   iCloud Drive: coming soon"),
                      ("aio-dim", "aio-small"), xalign=0.5)
         foot.set_margin_top(6)
         foot.set_margin_bottom(8)

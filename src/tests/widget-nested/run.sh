@@ -20,6 +20,15 @@ mkdir -p "$EXT"
 cp -r "$SRC/widget-extension" "$EXT/linux-icloud-hub-widget@jgu"
 glib-compile-schemas "$EXT/linux-icloud-hub-widget@jgu/schemas"
 cp -r "$HERE/test-helper@jgu" "$EXT/wny-test-helper@jgu"
+# stand-ins for the apps, so the clicks never start the real ones
+mkdir -p "$OUT/data/applications"
+for id in io.github.jaro.LinuxIcloudMail linux-icloud-calendar io.github.jaro.LinuxIcloudHub; do
+    app=$id; [ "$id" = linux-icloud-calendar ] && app=org.jgu.test.Calendar      # an app id needs a dot
+    cmd="python3 \"$HERE/fake-app.py\" $app \"$OUT/apps.log\""
+    printf '[Desktop Entry]\nType=Application\nName=%s\nIcon=%s\nExec=%s\nActions=compose;\n\n[Desktop Action compose]\nName=New\nExec=%s mailto:\n' \
+        "$id" "$id" "$cmd" "$cmd" > "$OUT/data/applications/$id.desktop"
+done
+: > "$OUT/apps.log"
 trap 'for _ in 1 2 3 4 5; do rm -rf "$RUNTIME" 2>/dev/null && break; sleep 1; done' EXIT
 systemd-run --user --scope --quiet -p MemoryMax=2G -p MemorySwapMax=0 \
     env -u WAYLAND_DISPLAY -u DISPLAY \

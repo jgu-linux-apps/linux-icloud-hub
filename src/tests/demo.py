@@ -51,15 +51,18 @@ def _photos():
 
 def install():
     mail = {"unread": 3, "items": [
-        {"from": "Apple", "subject": "Your iCloud storage plan has been renewed", "time": _t(0, 9)},
-        {"from": "Emma Lee", "subject": "Photos from the weekend trip", "time": _t(0, 8)},
-        {"from": "Northwind Air", "subject": "Your boarding pass for Friday", "time": _t(-1, 18)},
-        {"from": "GitHub", "subject": "New release: linux-icloud-mail 0.3.4", "time": _t(-2, 12)}]}
+        {"uid": 11, "from": "Apple", "subject": "Your iCloud storage plan has been renewed", "time": _t(0, 9)},
+        {"uid": 12, "from": "Emma Lee", "subject": "Photos from the weekend trip", "time": _t(0, 8)},
+        {"uid": 13, "from": "Northwind Air", "subject": "Your boarding pass for Friday", "time": _t(-1, 18)},
+        {"uid": 14, "from": "GitHub", "subject": "New release: linux-icloud-mail 0.3.4", "time": _t(-2, 12)}]}
     events = [
         {"title": "Team stand-up", "start": _t(0, 10), "end": _t(0, 10) + 1800, "allday": False, "color": "#0088FF"},
         {"title": "Lunch with Emma", "start": _t(1, 13), "end": _t(1, 14), "allday": False, "color": "#FF2D55"},
+        {"title": "Project review", "start": _t(2, 9), "end": _t(2, 10), "allday": False, "color": "#0088FF"},
+        {"title": "Spanish lesson", "start": _t(2, 12), "end": _t(2, 13), "allday": False, "color": "#AF52DE"},
         {"title": "Dentist", "start": _t(2, 16), "end": _t(2, 17), "allday": False, "color": "#34C759"},
-        {"title": "Christmas Eve", "start": _t(4), "end": _t(5), "allday": True, "color": "#FF9500"},
+        {"title": "Dinner with Lucas", "start": _t(2, 19), "end": _t(2, 21), "allday": False, "color": "#FF2D55"},
+        {"title": "Christmas Eve", "start": _t(4, 0), "end": _t(5, 0), "allday": True, "color": "#FF9500"},
         {"title": "Flight to Lisbon", "start": _t(5, 7), "end": _t(5, 10), "allday": False, "color": "#AF52DE"}]
     for e in events:
         e.setdefault("calendar", "Home")
@@ -107,3 +110,21 @@ def install():
     with open(cal, "w") as f:
         json.dump({"user": "alex@icloud.com"}, f)
     sources.CAL_CACHE = cal
+
+    # Linux iCloud Notes keeps no local data the hub could preview (only WebKit's cache and cookies; the
+    # notes stay in iCloud), so there is no demo content for its tile. NOTES=absent shows the tile of a
+    # computer without the app (Install button); otherwise it follows the real installation.
+    if os.environ.get("NOTES") == "absent":
+        from linux_icloud_hub import catalog
+        notes_id = catalog.by_key("notes").desktop_id
+        real_app_info = system.app_info
+        system.app_info = lambda d: None if d == notes_id else real_app_info(d)
+        from linux_icloud_hub import updates
+        real_installed = updates.installed_version
+        updates.installed_version = lambda p: None if p == "linux-icloud-notes" else real_installed(p)
+
+    # Linux iCloud Notes has no GitHub release yet (the API answers 404): the same without going online,
+    # so the "No release yet" state is shown even when GitHub's anonymous rate limit is used up
+    from linux_icloud_hub import updates as _upd
+    real_fetch = _upd.fetch_latest
+    _upd.fetch_latest = lambda p, timeout=15: None if p == "linux-icloud-notes" else real_fetch(p, timeout)

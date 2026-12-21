@@ -182,6 +182,16 @@ def day_short(d):
     return (_PL_DAYS if LANG == "pl" else _EN_DAYS)[d.weekday()]
 
 
+def day_names():
+    """Full weekday names, Monday first, in the hub's language (for the desktop widget)."""
+    return list(_PL_DAYS_LONG if LANG == "pl" else _EN_DAYS_LONG)
+
+
+def month_names():
+    """Month names as used in long_date()."""
+    return list(_PL_MONTHS if LANG == "pl" else _EN_MONTHS)
+
+
 def long_date(d):
     if LANG == "pl":
         return "%s, %d %s" % (_PL_DAYS_LONG[d.weekday()], d.day, _PL_MONTHS[d.month - 1])

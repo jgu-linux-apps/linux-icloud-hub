@@ -324,6 +324,7 @@ class App(Adw.Application):
                                        if calls and calls["missed"] else ""), opener("calls")))
         items.append((5, _("Photos"), opener("photos")))
         items.append((6, "Apple Music", opener("music")))
+        items.append((15, "iCloud Notes", opener("notes")))
         items.append((7, None, None))
         cal = d.get("cal")
         if cal and cal["events"]:

@@ -24,15 +24,31 @@
 .lih-frame.lih-dark:hover { border-color: rgba(34, 211, 238, 0.40); }
 
 .lih-row { spacing: 12px; }
-.lih-card { border-radius: 15px; padding: 11px 13px 9px 13px; spacing: 2px; }
+.lih-card { border-radius: 15px; padding: 11px 7px 9px 7px; spacing: 2px; }
 .lih-light .lih-card { background-color: rgba(255, 255, 255, 0.62); border: 1px solid rgba(31, 26, 58, 0.06); }
 .lih-dark .lih-card { background-color: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.08); }
 .lih-size-medium .lih-mail { width: 236px; }
 .lih-size-medium .lih-cal { width: 336px; }
 .lih-size-small .lih-mail { width: 196px; }
-.lih-size-small .lih-cal { width: 256px; }
+.lih-size-small .lih-cal { width: 262px; }
+.lih-size-medium.lih-view-mail .lih-mail { width: 270px; }
+.lih-size-small.lih-view-mail .lih-mail { width: 236px; }
+.lih-size-medium .lih-day-card { width: 300px; }
+.lih-size-small .lih-day-card { width: 262px; }
 
-.lih-hd { spacing: 8px; padding-bottom: 4px; }
+/* clickable fields */
+.lih-field { border-radius: 8px; }
+.lih-light .lih-field:hover { background-color: rgba(124, 92, 255, 0.13); }
+.lih-dark .lih-field:hover { background-color: rgba(34, 211, 238, 0.13); }
+
+.lih-hd { spacing: 6px; padding-right: 6px; }
+.lih-name { spacing: 8px; padding: 2px 6px; }
+.lih-pen { padding: 4px; border-radius: 7px; }
+.lih-light .lih-pen { color: #6d4dff; background-color: rgba(124, 92, 255, 0.13); }
+.lih-dark .lih-pen { color: #22d3ee; background-color: rgba(34, 211, 238, 0.13); }
+.lih-light .lih-pen:hover { background-color: rgba(124, 92, 255, 0.28); }
+.lih-dark .lih-pen:hover { background-color: rgba(34, 211, 238, 0.28); }
+.lih-count { padding: 0 6px; }
 .lih-title { font-weight: bold; font-size: 15px; }
 .lih-badge { font-size: 11px; font-weight: bold; color: #ffffff; background-color: #ff3b7f;
   border-radius: 9px; padding: 0 7px; }
@@ -40,7 +56,8 @@
 .lih-sub { padding-bottom: 4px; }
 .lih-small { font-size: 12.5px; }
 .lih-tiny { font-size: 11px; }
-.lih-msg { padding-top: 4px; }
+.lih-msg { padding: 4px 6px; }
+.lih-strong { font-weight: bold; }
 .lih-light .lih-f2 { color: rgba(31, 26, 58, 0.66); }
 .lih-dark .lih-f2 { color: rgba(236, 235, 255, 0.68); }
 .lih-light .lih-f3 { color: rgba(31, 26, 58, 0.48); }
@@ -48,7 +65,7 @@
 .lih-light .lih-accent { color: #6d4dff; }
 .lih-dark .lih-accent { color: #22d3ee; }
 
-.lih-line { spacing: 6px; padding: 4px 0; }
+.lih-line { spacing: 6px; padding: 4px 6px; }
 .lih-light .lih-line { border-bottom: 1px solid rgba(31, 26, 58, 0.07); }
 .lih-dark .lih-line { border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
 .lih-when { padding-left: 4px; }
@@ -59,13 +76,22 @@
 .lih-dark .lih-today { background-color: rgba(34, 211, 238, 0.14); }
 .lih-num { font-weight: bold; font-size: 14px; }
 .lih-dot { font-size: 9px; }
+.lih-size-small .lih-days { spacing: 1px; }
+.lih-size-small .lih-dayname { font-size: 10px; }
+.lih-light .lih-selected, .lih-light .lih-selected:hover { background-color: #7c5cff; }
+.lih-dark .lih-selected, .lih-dark .lih-selected:hover { background-color: #22d3ee; }
+.lih-light .lih-selected StLabel { color: #ffffff; }
+.lih-dark .lih-selected StLabel { color: #0c1428; }
 
-.lih-ev { spacing: 8px; padding: 4px 0; }
+.lih-ev { spacing: 8px; padding: 4px 6px; }
+.lih-heading { spacing: 4px; padding: 4px 0 4px 6px; }
+.lih-back { padding: 0 6px; }
+.lih-mailrow { spacing: 7px; padding: 5px 6px; margin-top: 4px; }
 .lih-bar { width: 3px; height: 16px; border-radius: 2px; }
-.lih-foot { padding-top: 5px; }
+.lih-foot { padding: 5px 6px 0 6px; }
 .lih-stale { font-weight: bold; }
 .lih-light .lih-stale { color: #b45309; }
 .lih-dark .lih-stale { color: #fbbf24; }
 
 .lih-nodata { font-size: 13px; padding: 10px 14px; }
-.lih-menu-title { font-weight: bold; }
+.lih-menu .popup-menu-item { padding-top: 5px; padding-bottom: 5px; }

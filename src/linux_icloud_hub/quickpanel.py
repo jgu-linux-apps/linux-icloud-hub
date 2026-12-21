@@ -250,10 +250,17 @@ class QuickPanel(Adw.ApplicationWindow):
                 t.sub.set_text(_("Not playing"))
                 t.lines([_("Last: %s – %s") % (last["title"], last["artist"])] if last else [])
 
-        for key in ("notes", "drive"):
-            t = self.t[key]
-            t.sub.set_text(_("coming soon"))
-            t.lines([_("in the works")])
+        t = self.t["notes"]
+        if not t.installed:
+            self._not_installed(t)
+        else:                       # Notes keeps no local data to preview
+            t.sub.set_text(_("Notes in iCloud"))
+            t.set_badge(0)
+            t.lines([_("Click to open")])
+
+        t = self.t["drive"]
+        t.sub.set_text(_("coming soon"))
+        t.lines([_("in the works")])
 
         t = self.t["hub"]
         n = self.app.updates_count()

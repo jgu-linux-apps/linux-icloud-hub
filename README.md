@@ -1,6 +1,6 @@
 # Linux iCloud Hub
 
-**Version 0.4.0 (2026-12-20)**
+**Version 0.5.0 (2026-12-21)**
 
 Created by: JGu  
 Supported by Claude
@@ -11,7 +11,7 @@ updates every app of the family straight from its latest GitHub release.
 
 The interface is in Polish or English: like the system, or chosen in Preferences.
 
-**Download:** [linux-icloud-hub_0.4.0_all.deb](https://github.com/jgu-linux-apps/linux-icloud-hub/releases/latest)
+**Download:** [linux-icloud-hub_0.5.0_all.deb](https://github.com/jgu-linux-apps/linux-icloud-hub/releases/latest)
 (latest release) · Ubuntu with GNOME
 
 ![Linux iCloud Hub](mockups/promo/linux-icloud-hub-in-the-making.png)
@@ -25,7 +25,8 @@ The interface is in Polish or English: like the system, or chosen in Preferences
   - Calls: recent calls, with missed calls counted
   - Photos: your newest photos
   - Apple Music: what is playing, with previous / play-pause / next buttons
-  - iCloud Notes and iCloud Drive: shown greyed out as *coming soon*
+  - iCloud Notes: opens Linux iCloud Notes (the notes stay in iCloud, so the tile has no preview)
+  - iCloud Drive: shown greyed out as *coming soon*
   - A click on a tile opens the app. A tile of an app that is not installed has an **Install** button that
     downloads the latest version from GitHub and installs it (you type the administrator password).
 - **Apps and accounts**:
@@ -48,10 +49,15 @@ The interface is in Polish or English: like the system, or chosen in Preferences
 - **Search everything** (Ctrl+K in the window, or Ctrl+Alt+Space anywhere once you turn it on in Preferences):
   - Searches contacts, messages, mail, calendar events, recently played music and the apps themselves
   - Contact results have buttons to send a message, call or write an e-mail
-- **Desktop widget** (optional): the same Mail + Calendar frame as on the Today page, on the desktop under the
-  windows. Turn it on in the tray menu (**Desktop widget**) or in Preferences. Drag it anywhere; a click on Mail
-  or Calendar opens the app; a right-click offers Small / Medium, the apps and **Hide widget**. It keeps showing
-  the last data, with their age, while the hub is closed.
+- **Desktop widget** (optional): your mail and calendar on the desktop, under the windows. Turn it on in the tray
+  menu (**Desktop widget**) or in Preferences.
+  - Four views: **Mail and Calendar**, **Mail only**, **Calendar only** or **Today** (what is left of today, with
+    the unread count), each in Small or Medium. Choose them with a right-click on the widget or in Preferences.
+  - Clickable fields: a day shows that day's events in the widget (click it again to go back), a message opens in
+    Mail, the pencil starts a new message, an event opens Calendar, the headers and the unread count open the app.
+  - Drag it anywhere, also by a clickable field. It works with a touch screen too.
+  - It keeps showing the last data, with their age, while the hub is closed. **Hide widget** is in its
+    right-click menu.
 - Aurora theme (default, the same look as Linux iCloud Mail) or System theme, each **light, dark or Auto**
   (Preferences → Mode). Auto follows the system (`color-scheme`; `gtk-theme` such as Yaru-dark only when
   `color-scheme` is left at default).
@@ -63,6 +69,13 @@ The interface is in Polish or English: like the system, or chosen in Preferences
 
 ## Changes
 
+- **0.5.0** – The desktop widget has clickable fields: days, messages, events, the unread count and a pencil for a
+  new message. New choice of what it shows: Mail and Calendar, Mail only, Calendar only or Today. The day strip is
+  in the small size too. A click on the empty background no longer opens an app. Dragging works on touch screens.
+- **0.4.1** – Linux iCloud Notes is a real app of the hub: its tile on **Today**, in the quick panel, the tray
+  menu, search and **Apps** opens it, or installs it when it is missing. While an app has no release on GitHub
+  yet, Install and the update check say "No release yet" instead of doing nothing. iCloud Drive stays
+  *coming soon*.
 - **0.4.0** – Desktop widget with Mail and Calendar (a GNOME Shell extension in the package, on/off from the tray
   and Preferences). Aurora light / dark chosen by hand (Preferences → Mode). App language Polish / English
   chosen by hand (Preferences → Language). English dates no longer depend on the system locale.
@@ -102,7 +115,7 @@ The interface is in Polish or English: like the system, or chosen in Preferences
 | Linux iMessage | [linux-imessage](https://github.com/jgu-linux-apps/linux-imessage) |
 | Linux iPhone Calls | [linux-iphone-call-app](https://github.com/jgu-linux-apps/linux-iphone-call-app) |
 | Linux Apple Music Player | [linux-apple-music-player](https://github.com/jgu-linux-apps/linux-apple-music-player) |
-| Linux iCloud Notes | coming soon |
+| Linux iCloud Notes | linux-icloud-notes (first release coming) |
 | Linux iCloud Drive | coming soon |
 
 ## How it works
@@ -120,8 +133,9 @@ The interface is in Polish or English: like the system, or chosen in Preferences
   - It installs with `pkexec apt-get install`. You type the administrator password in the system dialog,
     and apt installs any missing dependencies.
 - **Desktop widget:** a GNOME Shell extension (`linux-icloud-hub-widget@jgu`). It never goes online and never
-  opens the mail database or the calendar. After each refresh the hub writes what the Mail and Calendar tiles
-  show to `~/.cache/linux-icloud-hub/widget.json` (readable only by you), and the widget only reads that file.
+  opens the mail database or the calendar. After each refresh the hub writes the newest messages of the Mail tile
+  and the calendar events of the next days to `~/.cache/linux-icloud-hub/widget.json` (readable only by you), and the widget only reads that file.
+  A click on a message asks Linux iCloud Mail to open it, the same way as its own notifications do.
   The tray switch turns the extension on or off through GNOME Shell, like the Extensions app does. After the
   first install GNOME Shell sees the extension only after you log out and back in.
 - **Search shortcut:** Wayland does not let apps listen to keys globally, so Ctrl+Alt+Space is added as a
@@ -145,6 +159,8 @@ cd src
 ```
 
 Isolated UI screenshots (own D-Bus session, memory capped): `src/tests/run_ui.sh OUT_DIR light|dark today|apps|search`.
+Desktop widget: `node src/tests/test_widget_view.mjs`, and `src/tests/widget-nested/run.sh OUT_DIR EN.json PL.json`
+(clicks, touch, dragging and screenshots in a separate headless GNOME Shell).
 
 ## License
 

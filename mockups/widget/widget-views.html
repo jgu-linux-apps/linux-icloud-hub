@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><title>Widget views mockup</title><style>
+/* Mockup (demo data only): widget-views.html#light | #dark. The widget rules copy src/widget-extension/stylesheet.css. */
+*{box-sizing:border-box;margin:0}
+body{width:1830px;min-height:1600px;font-family:"Ubuntu Sans",Ubuntu,sans-serif;padding:36px 40px 44px}
+body.light{background:linear-gradient(135deg,#8fbdf0,#cdb0ee 55%,#f5cdb2);color:#1f1a3a;--ac:#6d4dff;--sel:#7c5cff;--selt:#fff;--tint:rgba(124,92,255,.14);--f2:rgba(31,26,58,.66);--f3:rgba(31,26,58,.55);--ln:rgba(31,26,58,.07)}
+body.dark{background:linear-gradient(135deg,#0b1a3a,#2a1550 55%,#08303a);color:#ecebff;--ac:#22d3ee;--sel:#22d3ee;--selt:#0c1428;--tint:rgba(34,211,238,.14);--f2:rgba(236,235,255,.68);--f3:rgba(236,235,255,.5);--ln:rgba(255,255,255,.07)}
+h1{font-size:27px;font-weight:600}h2{font-size:19px;font-weight:600;margin:30px 0 12px}
+.lead{font-size:15px;color:var(--f2);margin-top:4px}
+.row{display:flex;gap:26px;align-items:flex-start}.cap{font-size:14px;font-weight:600;margin-bottom:8px}.cap i{font-style:normal;font-weight:400;color:var(--f2)}
+.w{display:flex;gap:12px;border-radius:22px;padding:12px;width:max-content}
+.light .w{background:linear-gradient(135deg,rgba(255,255,255,.7),rgba(238,234,255,.62));border:1px solid rgba(255,255,255,.85);box-shadow:0 10px 30px rgba(40,30,90,.22)}
+.dark .w{background:linear-gradient(135deg,rgba(40,30,78,.7),rgba(12,20,40,.68));border:1px solid rgba(124,160,255,.22);box-shadow:0 12px 34px rgba(0,0,0,.45)}
+.card{border-radius:15px;padding:11px 13px 9px;display:flex;flex-direction:column;position:relative}
+.light .card{background:rgba(255,255,255,.62);border:1px solid rgba(31,26,58,.06)}
+.dark .card{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08)}
+.hd{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;padding-bottom:6px}.hd img{width:18px;height:18px}
+.sp{flex:1}.badge{font-size:11px;color:#fff;background:#ff3b7f;border-radius:9px;padding:0 7px}
+.pen{width:22px;height:22px;border-radius:7px;background:var(--tint);color:var(--ac);display:grid;place-items:center}
+.big{font-size:30px;font-weight:500;line-height:1.15}.f2{color:var(--f2)}.tiny{font-size:11px}.sub{padding-bottom:4px}
+.li{display:flex;gap:6px;font-size:12.5px;padding:5px 6px;margin:0 -6px;border-bottom:1px solid var(--ln);white-space:nowrap}
+.li span{overflow:hidden;text-overflow:ellipsis;flex:1}.li em,.ev em{font-style:normal;font-size:11px;color:var(--f3);margin-left:auto;padding-left:4px;white-space:nowrap}
+.hov{background:var(--tint);border-radius:8px}
+.days{display:flex;gap:4px;padding-bottom:6px}.d{flex:1;text-align:center;border-radius:9px;padding:3px 0 0;font-size:11px;color:var(--f2);position:relative;border:1.5px solid transparent}
+.d b{display:block;font-size:14px;color:inherit}.d b{color:var(--bc,inherit)}.d u{display:block;text-decoration:none;color:var(--ac);font-size:9px;height:11px}
+.d.t{background:var(--tint)}.d.s{background:var(--sel);color:var(--selt)}.d.s u{color:var(--selt)}
+.ev{display:flex;gap:8px;align-items:center;font-size:12.5px;padding:5px 6px;margin:0 -6px;white-space:nowrap}.ev s{width:3px;height:16px;border-radius:2px;flex:none}
+.sec{display:flex;font-size:12px;font-weight:700;padding:2px 0 3px}.lnk{color:var(--ac);font-weight:600}
+.foot{font-size:11px;color:var(--f3);padding-top:5px;margin-top:auto}
+.n{position:absolute;width:19px;height:19px;border-radius:50%;background:#ff7a1a;color:#fff;font:700 11px/19px Ubuntu;text-align:center;z-index:3;box-shadow:0 1px 4px #0006}
+.cur{position:absolute;z-index:4;width:20px}
+.leg{font-size:14px;line-height:1.35;width:500px}.leg div{display:flex;gap:10px;padding:5px 0}.leg .n{position:static;flex:none}
+.box{border-radius:14px;padding:6px;font-size:14px}.light .box{background:#fafaff;box-shadow:0 8px 26px #0003}.dark .box{background:#232338;box-shadow:0 8px 26px #0008}
+.mi{padding:7px 12px;border-radius:8px;display:flex;gap:9px}.mi i{width:14px;font-style:normal;color:var(--ac)}.mi.h{font-weight:700}.hr{height:1px;background:var(--ln);margin:5px 8px}
+.pr{display:flex;align-items:center;padding:13px 14px;border-bottom:1px solid var(--ln)}.pr:last-child{border:0}.pr small{display:block;color:var(--f2);font-size:12px}
+.sw{margin-left:auto;width:42px;height:24px;border-radius:12px;background:var(--sel);position:relative}.sw:after{content:"";position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+.dd{margin-left:auto;border:1px solid var(--f3);border-radius:8px;padding:5px 12px;font-size:13px}
+</style></head><body><script>
+document.body.className=location.hash==='#dark'?'dark':'light';
+const I='/usr/share/icons/hicolor/scalable/apps/',dark=document.body.className==='dark';
+const ic={mail:I+'io.github.jaro.LinuxIcloudMail'+(dark?'-dark':'')+'.svg',cal:I+'linux-icloud-calendar.svg'};
+const n=(k,x,y)=>`<span class="n" style="left:${x}px;top:${y}px">${k}</span>`;
+const cur=(x,y)=>`<svg class="cur" style="left:${x}px;top:${y}px" viewBox="0 0 20 26"><path d="M2 1v19l5-4 3 8 4-2-3-7h6z" fill="#fff" stroke="#111" stroke-width="1.4"/></svg>`;
+const mails=[['Apple','Plan iCloud został odnowiony','09:12'],['Emma Lee','Zdjęcia z weekendu','08:30'],['Northwind Air','Karta pokładowa na piątek','wczoraj'],['GitHub','Nowe wydanie: linux-icloud-mail','pt.']];
+const up=[['#0088FF','Spotkanie zespołu','dziś 10:00'],['#FF2D55','Obiad z Emmą','jutro 13:00'],['#34C759','Dentysta','wt. 16:00'],['#FF9500','Wigilia','czw. · cały dzień']];
+const day=[['#0088FF','Przegląd projektu','09:00–10:00'],['#AF52DE','Lekcja hiszpańskiego','12:30–13:30'],['#34C759','Dentysta','16:00–17:00']];
+const evs=a=>a.map(e=>`<div class="ev ${e[3]||''}"><s style="background:${e[0]}"></s>${e[1]}<em>${e[2]}</em></div>`).join('');
+const strip=(sel=-1)=>'<div class="days">'+['niedz.','pon.','wt.','śr.','czw.','pt.','sob.'].map((x,i)=>`<div class="d ${i==0?'t':''} ${i==sel?'s':''}">${x}<b>${20+i}</b><u>${'1110110'[i]=='1'?'●':''}</u></div>`).join('')+'</div>';
+function mail(w,k,o={}){return `<div class="card" style="width:${w}px">${o.x||''}<div class="hd"><img src="${ic.mail}">Poczta<span class="sp"></span><span class="pen"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 14l1-4 8-8 3 3-8 8z"/></svg></span><span class="badge">3</span></div><div class="big">3</div><div class="f2 tiny sub">nieprzeczytane w Odebranych</div>${mails.slice(0,k).map((m,i)=>`<div class="li ${o.h===i?'hov':''}"><span><b>${m[0]}</b> · ${m[1]}</span><em>${m[2]}</em></div>`).join('')}${o.foot?'<div class="foot">Zaktualizowano 09:40</div>':''}</div>`}
+function cal(w,k,o={}){const b=o.sel>=0?(k<3?'':`<div class="sec">wtorek, 22 grudnia<span class="f2" style="font-weight:400">&nbsp;· ${o.n}</span><span class="sp"></span><span class="lnk">× Nadchodzące</span></div>`)+evs(day.slice(0,Math.min(k,3))):evs(up.slice(0,k));
+return `<div class="card" style="width:${w}px;min-height:${o.mh||0}px">${o.x||''}<div class="hd"><img src="${ic.cal}">Kalendarz</div>${strip(o.sel)}${b}<div class="foot">Zaktualizowano 09:40</div></div>`}
+function today(w,k){return `<div class="card" style="width:${w}px"><div class="hd"><img src="${ic.cal}">niedziela, 20 grudnia</div>${evs([['#0088FF','Spotkanie zespołu','10:00–10:30'],['#AF52DE','Kino z Lucasem','18:00–20:15'],['#FF2D55','Telefon do mamy','20:30–21:00']].slice(0,k))}<div class="li" style="border-top:1px solid var(--ln);border-bottom:0;margin-top:5px;align-items:center"><img src="${ic.mail}" width="16"><span><b>3</b> nieprzeczytane · Apple, Emma Lee</span></div><div class="foot">Zaktualizowano 09:40</div></div>`}
+const W=(c,...a)=>`<div><div class="cap">${c}</div><div class="w">${a.join('')}</div></div>`;
+document.body.innerHTML+=`
+<h1>Widżet Linux iCloud Hub – klikane pola i wybór widoku</h1><div class="lead">Makieta, tryb ${dark?'ciemny':'jasny'}. Dane przykładowe.</div>
+<h2>1. Klikane pola</h2>
+<div class="row">${W('Przed kliknięciem <i>– lista najbliższych wydarzeń</i>',mail(250,4,{h:1,x:n(1,206,-7)+n(2,-9,122)+n(3,54,42)}),cal(350,4,{x:n(4,140,14)+n(5,-9,130)+cur(128,64)}))}
+${W('Po kliknięciu „wt. 22” <i>– wydarzenia tego dnia</i>',cal(350,4,{sel:2,mh:220,n:'3 z 5',x:n(6,341,86)}))}
+<div class="leg" style="padding-top:26px">
+<div><span class="n">1</span>Ołówek: nowa wiadomość</div><div><span class="n">2</span>Mail: otwiera tę wiadomość w Poczcie</div><div><span class="n">3</span>Nagłówek lub licznik: otwiera aplikację</div>
+<div><span class="n">4</span>Dzień: pokazuje jego wydarzenia w widżecie</div><div><span class="n">5</span>Wydarzenie: otwiera Kalendarz (bez skoku do dnia)</div><div><span class="n">6</span>Powrót: „Nadchodzące” albo ponownie ten sam dzień</div>
+<div class="f2">Pole pod kursorem się podświetla. Przeciąganie działa z każdego miejsca. Puste tło tylko przesuwa widżet. Po kliknięciu dnia widżet nie zmienia rozmiaru; „3 z 5” znaczy, że reszta jest w Kalendarzu.</div></div></div>
+<h2>2. Widoki – rozmiar średni</h2>
+<div class="row">${W('Poczta i Kalendarz <i>(domyślny)</i>',mail(236,4),cal(336,4))}${W('Tylko Poczta',mail(270,4,{foot:1}))}${W('Tylko Kalendarz',cal(320,4))}${W('Dzisiaj',today(290,3))}</div>
+<h2>3. Widoki – rozmiar mały <span class="f2" style="font-size:14px;font-weight:400">(pasek dni także tutaj)</span></h2>
+<div class="row">${W('Poczta i Kalendarz',mail(206,2),cal(262,2))}${W('Tylko Poczta',mail(236,2,{foot:1}))}${W('Tylko Kalendarz',cal(262,2))}${W('Dzisiaj',today(256,2))}${W('Kliknięty dzień <i>– bez nagłówka</i>',cal(262,2,{sel:2}))}</div>
+<h2>4. Gdzie się wybiera widok</h2>
+<div class="row"><div><div class="cap">Prawy przycisk na widżecie</div><div class="box" style="width:300px"><div class="mi h">Widok</div><div class="mi"><i>✓</i>Poczta i Kalendarz</div><div class="mi"><i></i>Tylko Poczta</div><div class="mi"><i></i>Tylko Kalendarz</div><div class="mi"><i></i>Dzisiaj</div><div class="hr"></div><div class="mi h">Rozmiar</div><div class="mi"><i></i>Mały</div><div class="mi"><i>✓</i>Średni</div><div class="hr"></div><div class="mi">Otwórz Pocztę / Kalendarz / Hub</div><div class="mi">Ukryj widżet</div></div></div>
+<div><div class="cap">Preferencje huba <i>– to samo ustawienie</i></div><div class="box" style="width:560px"><div class="pr"><div>Pokaż widżet na pulpicie<small>Pod oknami; przeciągnij, aby przesunąć</small></div><span class="sw"></span></div><div class="pr"><div>Widok<small>Co pokazuje widżet</small></div><span class="dd">Poczta i Kalendarz ▾</span></div><div class="pr"><div>Rozmiar</div><span class="dd">Średni ▾</span></div></div></div></div>`;
+</script></body></html>

@@ -38,8 +38,9 @@ def apps():
                 "linux-iphone-call-app.desktop", "linux-iphone-call-app", "call-start-symbolic"),
         AppInfo("music", "linux-apple-music-player", "Linux Apple Music Player", _("Apple Music, MusicKit + Widevine"),
                 "linux-apple-music-player.desktop", "linux-apple-music-player", "folder-music-symbolic"),
-        AppInfo("notes", "linux-icloud-notes", "Linux iCloud Notes", _("iCloud Notes on Ubuntu"),
-                "", "", "accessories-text-editor-symbolic", coming_soon=True),
+        AppInfo("notes", "linux-icloud-notes", "Linux iCloud Notes", _("Write and edit your iCloud notes"),
+                "io.github.jaro.LinuxIcloudNotes.desktop", "io.github.jaro.LinuxIcloudNotes",
+                "accessories-text-editor-symbolic"),
         AppInfo("drive", "linux-icloud-drive", "Linux iCloud Drive", _("iCloud Drive files on Ubuntu"),
                 "", "", "folder-remote-symbolic", coming_soon=True),
     ]

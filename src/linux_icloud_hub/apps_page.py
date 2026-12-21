@@ -21,6 +21,7 @@ class AppRow(Adw.ExpanderRow):
         self.info = info
         self.installed = None
         self.release = None
+        self.no_release = False   # GitHub answered: this repo has no release yet
         self.busy = False
         self.icon = Gtk.Image(pixel_size=40)
         self.add_prefix(self.icon)
@@ -60,9 +61,11 @@ class AppRow(Adw.ExpanderRow):
         self.update_view()
 
     # ------------------------------------------------------------ state
-    def set_state(self, installed, release):
+    def set_state(self, installed, release, no_release=None):
         self.installed = installed
         self.release = release
+        if no_release is not None:
+            self.no_release = no_release
         self.update_view()
 
     def has_update(self):
@@ -85,9 +88,11 @@ class AppRow(Adw.ExpanderRow):
         inst = self.installed or "—"
         latest = (rel or {}).get("version") or "?"
         upd = self.has_update()
-        mark = ("<span foreground='#22d3ee'><b>%s</b></span>" % GLib.markup_escape_text(latest)) if upd else \
-            GLib.markup_escape_text(latest)
-        self.ver_lb.set_markup("%s <b>%s</b>\nGitHub %s%s" % (
+        mark = " " + (("<span foreground='#22d3ee'><b>%s</b></span>" % GLib.markup_escape_text(latest)) if upd
+                      else GLib.markup_escape_text(latest))
+        if self.no_release and not rel:
+            mark = ": " + GLib.markup_escape_text(_("No release yet"))
+        self.ver_lb.set_markup("%s <b>%s</b>\nGitHub%s%s" % (
             GLib.markup_escape_text(_("installed")), GLib.markup_escape_text(inst), mark,
             (" · " + rel["date"]) if rel and rel.get("date") else ""))
         for c in ("suggested-action",):
@@ -97,13 +102,17 @@ class AppRow(Adw.ExpanderRow):
             self.btn.set_label(_("Install"))
             self.btn.add_css_class("suggested-action")
             self.btn.set_sensitive(not self.busy and bool(rel and rel.get("deb")))
+            self.btn.set_tooltip_text(_("No release yet") if self.no_release and not rel else None)
         elif upd:
             self.btn.set_label(_("Update"))
             self.btn.add_css_class("suggested-action")
+            self.btn.set_tooltip_text(None)
         else:
             self.btn.set_label(_("Open"))
+            self.btn.set_tooltip_text(None)
         self.btn.set_visible(not (info.key == "hub" and self.installed is not None and not upd))
-        notes = (rel or {}).get("notes") or _("No release notes.")
+        notes = (rel or {}).get("notes") or (_("No release on GitHub yet.") if self.no_release
+                                             else _("No release notes."))
         self.notes.set_text(notes[:3000])
         self.link.set_uri((rel or {}).get("url") or "https://github.com/%s/%s" % (updates.GITHUB_ORG, info.repo))
 
@@ -286,9 +295,10 @@ class AppsPage(Gtk.ScrolledWindow):
             inst = updates.installed_version(r.info.package)
             try:
                 rel = updates.fetch_latest(r.info.package)
+                missing = rel is None
             except updates.UpdateError as e:
-                rel, err = updates.cached_release(r.info.package), str(e)
-            res[r.info.key] = (inst, rel)
+                rel, err, missing = updates.cached_release(r.info.package), str(e), None
+            res[r.info.key] = (inst, rel, missing)
         GLib.idle_add(self._checked, res, err)
 
     def _checked(self, res, err):
@@ -358,14 +368,25 @@ class AppsPage(Gtk.ScrolledWindow):
             r.start_install()
             return
 
+        def failed(code, missing=None):
+            if missing is not None:
+                r.set_state(r.installed, None, missing)
+            self.toast("%s: %s" % (r.info.name, self.error_text(code)))
+            self.app.win.today.refresh()     # the tile's button leaves "Installing…"
+            return False
+
         def fetch():
             try:
                 rel = updates.fetch_latest(r.info.package)
             except updates.UpdateError as e:
-                GLib.idle_add(lambda: (self.toast("%s: %s" % (r.info.name, self.error_text(str(e)))),
-                                       self.app.win.today.refresh(), False)[-1])
+                GLib.idle_add(failed, str(e))
                 return
-            GLib.idle_add(lambda: (r.set_state(r.installed, rel), r.start_install(), False)[-1])
+            if rel is None:
+                GLib.idle_add(failed, "no_release", True)
+            elif not rel.get("deb"):
+                GLib.idle_add(lambda: (r.set_state(r.installed, rel, False), failed("no_deb"))[-1])
+            else:
+                GLib.idle_add(lambda: (r.set_state(r.installed, rel, False), r.start_install(), False)[-1])
         threading.Thread(target=fetch, daemon=True).start()
 
     def install_key(self, key):
@@ -383,4 +404,5 @@ class AppsPage(Gtk.ScrolledWindow):
                 "checksum": _("checksum does not match, file rejected"),
                 "not_package": _("the file is not the expected package"),
                 "no_deb": _("the release has no .deb for this computer"),
+                "no_release": _("No release yet"),
                 "bad_url": _("unexpected download address")}.get(code, code)
