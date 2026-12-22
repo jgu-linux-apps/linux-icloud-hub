@@ -22,8 +22,11 @@ def app_icon_name(dark):
 
 
 def tray_icon_name(dark, unread):
-    # GNOME's top bar is dark in light and dark mode alike, so there is one (light) tray design
-    return "linux-icloud-hub-panel" + ("-badge" if unread else "")
+    # The top bar can be light or dark (e.g. the Aurora theme follows the system style). On GNOME a
+    # symbolic icon is painted by the Shell in the panel's text colour; the unread dot keeps the
+    # theme's error colour. Other desktops get the colour design made for a dark panel.
+    name = "linux-icloud-hub-panel" + ("-badge" if unread else "")
+    return name + "-symbolic" if "GNOME" in os.environ.get("XDG_CURRENT_DESKTOP", "") else name
 
 
 def apply_launcher_icon(dark):
