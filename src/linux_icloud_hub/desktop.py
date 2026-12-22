@@ -92,6 +92,21 @@ def ensure_icon_watcher():
                 f.write(text)
     except OSError:
         pass
+    # the helper writes the dark icon only at login and on a theme change: after an update of the
+    # package, replace an old copy of it right away
+    copy = os.path.join(GLib.get_user_data_dir(), "icons", "hicolor", "scalable", "apps", APP_ID + ".svg")
+    try:
+        with open(os.path.join(ICON_DIR, APP_ID + "-dark.svg"), "rb") as f:
+            dark = f.read()
+        if os.path.exists(copy):
+            with open(copy, "rb") as f:
+                old = f.read()
+            if old != dark:
+                with open(copy, "wb") as f:
+                    f.write(dark)
+                os.utime(os.path.join(GLib.get_user_data_dir(), "icons", "hicolor"))   # icon theme re-read
+    except OSError:
+        pass
     # start it now when it is not running yet (first run after installing)
     try:
         import subprocess

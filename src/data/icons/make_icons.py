@@ -1,7 +1,7 @@
 """Generates the app and tray icons (light & dark) as SVG.
 
 Glyph: a cloud with an orbit ring and four service dots ("one ring to rule them all").
-Light: pastel Aurora tile, white cloud.  Dark: navy tile + gradient rim + gradient glyph.
+Light: pastel Aurora tile, white cloud.  Dark: navy tile without a border, gradient glyph.
 Run from this folder:  python3 make_icons.py
 """
 import math
@@ -50,19 +50,16 @@ def glyph(dark):
 def app_icon(dark, badge=False):
     if dark:
         bg = '<stop offset="0" stop-color="#1b2250"/><stop offset="1" stop-color="#0b0e1c"/>'
-        rim = ('<rect x="10" y="10" width="236" height="236" rx="54" fill="none" stroke="url(#rim)" stroke-width="5"/>')
         shine = ".08"
     else:
         bg = ('<stop offset="0" stop-color="#7c5cff"/><stop offset=".6" stop-color="#4f8dff"/>'
               '<stop offset="1" stop-color="#22b8e6"/>')
-        rim = ""
         shine = ".28"
     dot = ('<circle cx="212" cy="44" r="28" fill="#f0388f" stroke="%s" stroke-width="8"/>' %
            ("#0b0e1c" if dark else "#ffffff")) if badge else ""
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">{bg}</linearGradient>
-<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
 <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4a8ff"/><stop offset="1" stop-color="#5fe3f5"/></linearGradient>
 <linearGradient id="rg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
 <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="{shine}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
@@ -70,7 +67,6 @@ def app_icon(dark, badge=False):
 </defs>
 <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)"/>
 <rect x="8" y="8" width="240" height="120" rx="56" fill="url(#sh)"/>
-{rim}
 {glyph(dark)}
 {dot}
 </svg>

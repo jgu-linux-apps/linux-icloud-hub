@@ -1,6 +1,6 @@
 # Linux iCloud Hub
 
-**Version 0.5.1 (2026-12-22)**
+**Version 0.5.2 (2026-12-22)**
 
 Created by: JGu  
 Supported by Claude
@@ -11,7 +11,7 @@ updates every app of the family straight from its latest GitHub release.
 
 The interface is in Polish or English: like the system, or chosen in Preferences.
 
-**Download:** [linux-icloud-hub_0.5.1_all.deb](https://github.com/jgu-linux-apps/linux-icloud-hub/releases/latest)
+**Download:** [linux-icloud-hub_0.5.2_all.deb](https://github.com/jgu-linux-apps/linux-icloud-hub/releases/latest)
 (latest release) · Ubuntu with GNOME
 
 ![Linux iCloud Hub](mockups/promo/linux-icloud-hub-in-the-making.png)
@@ -69,6 +69,7 @@ The interface is in Polish or English: like the system, or chosen in Preferences
 
 ## Changes
 
+- **0.5.2** – The dark app icon has no coloured border any more.
 - **0.5.1** – The tray icon reads on a light top bar too: on GNOME it is a symbolic icon that GNOME Shell paints in
   the text colour of the panel and of menus (light and dark mode); the unread dot uses the theme's error colour.
 - **0.5.0** – The desktop widget has clickable fields: days, messages, events, the unread count and a pencil for a
@@ -117,7 +118,7 @@ The interface is in Polish or English: like the system, or chosen in Preferences
 | Linux iMessage | [linux-imessage](https://github.com/jgu-linux-apps/linux-imessage) |
 | Linux iPhone Calls | [linux-iphone-call-app](https://github.com/jgu-linux-apps/linux-iphone-call-app) |
 | Linux Apple Music Player | [linux-apple-music-player](https://github.com/jgu-linux-apps/linux-apple-music-player) |
-| Linux iCloud Notes | linux-icloud-notes (first release coming) |
+| Linux iCloud Notes | [linux-icloud-notes](https://github.com/jgu-linux-apps/linux-icloud-notes) |
 | Linux iCloud Drive | coming soon |
 
 ## How it works
