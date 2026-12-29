@@ -57,7 +57,7 @@ class SearchWindow(Adw.ApplicationWindow):
         self.list.connect("row-activated", lambda _l, row: self._activate(row))
         sc.set_child(self.list)
         box.append(sc)
-        foot = label(_("↵ open   ↑↓ choose   Esc close   ·   iCloud Drive: coming soon"),
+        foot = label(_("↵ open   ↑↓ choose   Esc close"),
                      ("aio-dim", "aio-small"), xalign=0.5)
         foot.set_margin_top(6)
         foot.set_margin_bottom(8)
@@ -147,9 +147,6 @@ class SearchWindow(Adw.ApplicationWindow):
         for info in catalog.all_apps():
             names = (info.name + " " + info.desc).lower()
             if ql and ql not in names:
-                continue
-            if info.coming_soon:
-                self._add(_("Apps"), ResultRow(info.fallback_icon, info.name, _("coming soon")))
                 continue
             installed = system.app_info(info.desktop_id) is not None
             self._add(_("Apps"), ResultRow(

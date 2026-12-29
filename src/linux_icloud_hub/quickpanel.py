@@ -54,15 +54,11 @@ class QuickTile(Gtk.Box):
             self.icon.set_from_icon_name(info.icon)
         else:
             self.icon.set_from_icon_name(self.fallback or (info.fallback_icon if info else "application-x-executable"))
-        if info and info.coming_soon:
-            self.add_css_class("off")
-            self.set_cursor(None)
-        else:
-            self.set_cursor(Gdk.Cursor.new_from_name("pointer"))
+        self.set_cursor(Gdk.Cursor.new_from_name("pointer"))
 
     def _clicked(self, *_a):
         info = self.info
-        if info is None or info.coming_soon:
+        if info is None:
             return
         if info.key == "hub":
             self.panel.app.show_page("apps")
@@ -259,8 +255,12 @@ class QuickPanel(Adw.ApplicationWindow):
             t.lines([_("Click to open")])
 
         t = self.t["drive"]
-        t.sub.set_text(_("coming soon"))
-        t.lines([_("in the works")])
+        if not t.installed:
+            self._not_installed(t)
+        else:                       # no preview: opening files in the mounted folder downloads them
+            t.sub.set_text(_("Files in iCloud"))
+            t.set_badge(0)
+            t.lines([_("Click to open")])
 
         t = self.t["hub"]
         n = self.app.updates_count()

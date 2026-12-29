@@ -15,7 +15,6 @@ class AppInfo:
     desktop_id: str       # .desktop file installed by the package
     icon: str             # icon name installed by the package
     fallback_icon: str    # symbolic icon when the app is not installed
-    coming_soon: bool = False
 
     @property
     def repo(self):
@@ -42,7 +41,8 @@ def apps():
                 "io.github.jaro.LinuxIcloudNotes.desktop", "io.github.jaro.LinuxIcloudNotes",
                 "accessories-text-editor-symbolic"),
         AppInfo("drive", "linux-icloud-drive", "Linux iCloud Drive", _("iCloud Drive files on Ubuntu"),
-                "", "", "folder-remote-symbolic", coming_soon=True),
+                "io.github.jaro.LinuxIcloudDrive.desktop", "io.github.jaro.LinuxIcloudDrive",
+                "folder-remote-symbolic"),
     ]
 
 

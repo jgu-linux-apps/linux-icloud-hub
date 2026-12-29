@@ -6,7 +6,6 @@ BASE = """
 .aio-tile { border-radius: 16px; padding: 14px 16px; background-color: alpha(currentColor, 0.045);
             border: 1px solid alpha(currentColor, 0.08); transition: box-shadow 150ms, background 150ms; }
 .aio-tile:hover { background-color: alpha(currentColor, 0.07); }
-.aio-tile.off { opacity: 0.45; }
 .aio-tile-title { font-weight: 600; }
 .aio-big { font-size: 30px; font-weight: 600; }
 .aio-greet { font-size: 26px; font-weight: 600; }
@@ -23,8 +22,6 @@ BASE = """
 .aio-dim { opacity: 0.62; }
 .aio-small { font-size: 0.86em; }
 .aio-line { padding: 3px 0; border-bottom: 1px solid alpha(currentColor, 0.07); }
-.aio-soon { font-size: 0.72em; font-weight: 600; padding: 2px 8px; border-radius: 8px;
-            border: 1px dashed alpha(currentColor, 0.5); opacity: 0.75; }
 .aio-badge { background-color: #f0388f; color: white; border-radius: 9px; padding: 0 6px; font-size: 0.8em;
              font-weight: 700; min-width: 10px; }
 .aio-bar { min-width: 4px; border-radius: 2px; }

@@ -49,15 +49,6 @@ class AppRow(Adw.ExpanderRow):
         self.link = Gtk.LinkButton(label=_("Open the release on GitHub"), halign=Gtk.Align.START)
         notes_box.append(self.link)
         self.add_row(notes_box)
-        if info.coming_soon:
-            self.set_enable_expansion(False)
-            self.add_css_class("aio-off-row")
-            self.set_opacity(0.5)
-            self.btn.set_visible(False)
-            soon = label(_("coming soon").upper(), ("aio-soon",), ellipsize=False)
-            soon.set_valign(Gtk.Align.CENTER)
-            box.append(soon)
-            self.ver_lb.set_text(_("in the works"))
         self.update_view()
 
     # ------------------------------------------------------------ state
@@ -82,8 +73,6 @@ class AppRow(Adw.ExpanderRow):
             self.icon.set_from_icon_name(info.icon)
         else:
             self.icon.set_from_icon_name(info.fallback_icon)
-        if info.coming_soon:
-            return
         rel = self.release
         inst = self.installed or "—"
         latest = (rel or {}).get("version") or "?"
@@ -263,7 +252,7 @@ class AppsPage(Gtk.ScrolledWindow):
              _("Stored by each app in the GNOME keyring")], "mail" if st["mail"] or not st["cal"] else "calendar"))
         self.cards.append(self._card(
             "security-high-symbolic", _("iCloud session (2FA)"), bool(st["photos"]),
-            [_("Session saved") if st["photos"] else _("Not signed in"), _("Photos · Drive (soon)"),
+            [_("Session saved") if st["photos"] else _("Not signed in"), _("Photos"),
              _("Apple ID + code from your iPhone")], "photos"))
         self.cards.append(self._card(
             "phone-symbolic", st["iphone"] or "iPhone", True if st["iphone"] else None,
@@ -274,8 +263,7 @@ class AppsPage(Gtk.ScrolledWindow):
     # ------------------------------------------------------------ versions
     def load_cached(self):
         for r in self.rows:
-            if not r.info.coming_soon:
-                r.set_state(updates.installed_version(r.info.package), updates.cached_release(r.info.package))
+            r.set_state(updates.installed_version(r.info.package), updates.cached_release(r.info.package))
         self._sync_header()
 
     def check(self, force=False, notify=False):
@@ -290,8 +278,6 @@ class AppsPage(Gtk.ScrolledWindow):
     def _check_thread(self):
         res, err = {}, None
         for r in self.rows:
-            if r.info.coming_soon:
-                continue
             inst = updates.installed_version(r.info.package)
             try:
                 rel = updates.fetch_latest(r.info.package)

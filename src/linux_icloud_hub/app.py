@@ -325,6 +325,7 @@ class App(Adw.Application):
         items.append((5, _("Photos"), opener("photos")))
         items.append((6, "Apple Music", opener("music")))
         items.append((15, "iCloud Notes", opener("notes")))
+        items.append((16, "iCloud Drive", opener("drive")))
         items.append((7, None, None))
         cal = d.get("cal")
         if cal and cal["events"]:

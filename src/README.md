@@ -1,6 +1,6 @@
 # Linux iCloud Hub
 
-**Version 0.5.2 (2026-12-22)**
+**Version 0.5.3 (2026-12-29)**
 
 Created by: JGu  
 Supported by Claude
@@ -11,7 +11,7 @@ updates every app of the family straight from its latest GitHub release.
 
 The interface is in Polish or English: like the system, or chosen in Preferences.
 
-**Download:** [linux-icloud-hub_0.5.2_all.deb](https://github.com/jgu-linux-apps/linux-icloud-hub/releases/latest)
+**Download:** [linux-icloud-hub_0.5.3_all.deb](https://github.com/jgu-linux-apps/linux-icloud-hub/releases/latest)
 (latest release) · Ubuntu with GNOME
 
 ![Linux iCloud Hub](mockups/promo/linux-icloud-hub-in-the-making.png)
@@ -26,7 +26,8 @@ The interface is in Polish or English: like the system, or chosen in Preferences
   - Photos: your newest photos
   - Apple Music: what is playing, with previous / play-pause / next buttons
   - iCloud Notes: opens Linux iCloud Notes (the notes stay in iCloud, so the tile has no preview)
-  - iCloud Drive: shown greyed out as *coming soon*
+  - iCloud Drive: opens Linux iCloud Drive, which shows your files as a view-only folder (no preview: the hub
+    never reads that folder, because opening a file there downloads it)
   - A click on a tile opens the app. A tile of an app that is not installed has an **Install** button that
     downloads the latest version from GitHub and installs it (you type the administrator password).
 - **Apps and accounts**:
@@ -69,6 +70,8 @@ The interface is in Polish or English: like the system, or chosen in Preferences
 
 ## Changes
 
+- **0.5.3** – Linux iCloud Drive is a real app of the hub: its tile on **Today**, in the quick panel, the tray menu,
+  search and **Apps** opens it, or installs it when it is missing.
 - **0.5.2** – The dark app icon has no coloured border any more.
 - **0.5.1** – The tray icon reads on a light top bar too: on GNOME it is a symbolic icon that GNOME Shell paints in
   the text colour of the panel and of menus (light and dark mode); the unread dot uses the theme's error colour.
@@ -119,7 +122,7 @@ The interface is in Polish or English: like the system, or chosen in Preferences
 | Linux iPhone Calls | [linux-iphone-call-app](https://github.com/jgu-linux-apps/linux-iphone-call-app) |
 | Linux Apple Music Player | [linux-apple-music-player](https://github.com/jgu-linux-apps/linux-apple-music-player) |
 | Linux iCloud Notes | [linux-icloud-notes](https://github.com/jgu-linux-apps/linux-icloud-notes) |
-| Linux iCloud Drive | coming soon |
+| Linux iCloud Drive | [linux-icloud-drive](https://github.com/jgu-linux-apps/linux-icloud-drive) |
 
 ## How it works
 
